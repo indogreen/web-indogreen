@@ -6,3 +6,4 @@ export { default as SubNav } from './SubNav.svelte';
 export { default as Footer } from './Footer.svelte';
 export { default as Logo } from './Logo.svelte';
 export { default as SeoHead } from './SeoHead.svelte';
+export { default as SearchOverlay } from './SearchOverlay.svelte';

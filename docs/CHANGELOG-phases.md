@@ -385,3 +385,51 @@ Membangun halaman inti situs website resmi PT. Indogreen Technology And Manageme
 - [x] Pemeriksaan gaya kode dan linter `npm run lint` bersih: 0 error, 0 warning.
 - [x] Build produksi SSR `npm run build` sukses tanpa galat.
 
+---
+
+## [Fase 8] — Frontend: Tentang, Kontak, Legal, Pencarian (25 November 2026)
+
+### Deskripsi:
+Menyelesaikan halaman pendukung korporasi dan kanal konversi utama situs web PT. Indogreen Technology And Management yang meliputi Tentang Kami (`/tentang-kami`), Kontak & Konsultasi (`/kontak`), Kebijakan Privasi (`/kebijakan-privasi`), Pencarian Terpadu (Modal Overlay 40px dan rute SSR `/cari?q=`), serta Halaman Error Final (`+error.svelte`). Mengintegrasikan SvelteKit Form Action berbasis *Progressive Enhancement* (berfungsi dengan atau tanpa JavaScript), validasi formulir bahasa Indonesia, penanganan galat HTTP 422 per field, pencegahan spam honeypot `website_url`, prefill otomatis `?produk=` dan `?solusi=`, kartu kantor resmi (Bogor & Jakarta), tombol WhatsApp langsung, isolasi warna tautan biru hanya dalam teks artikel prosa, pengalihan 301 `/pencarian` ke `/cari`, dan pencatatan blokir rilis halaman kebijakan privasi.
+
+### Berkas yang Dibuat / Diperbarui:
+- `backend/database/seeders/PageSeeder.php`: Seeder idempotent untuk halaman statis CMS (`tentang-kami`) dengan naskah profil terverifikasi, visi, misi, legalitas korporasi, dan tautan konsultasi.
+- `backend/database/seeders/SiteSettingSeeder.php`: Penyelarasan kantor operasional resmi: Kantor Utama Bogor (dengan embed peta) dan Kantor Perwakilan Bisnis Jakarta (Gedung Gandaria 8 Lantai 9).
+- `backend/database/seeders/DatabaseSeeder.php`: Pendaftaran `PageSeeder::class`.
+- `frontend/src/lib/server/api.ts`: Pembaruan fallback data `DEFAULT_SITE_SETTINGS` menyelaraskan kantor Bogor dan Jakarta (Gandaria 8).
+- `frontend/src/lib/components/ui/Checkbox.svelte`: Komponen checkbox kustom aksesibel 18 × 18 px beradius 2px dengan latar belakang hijau primer saat aktif dan checkmark hitam pekat (rasio kontras AA).
+- `frontend/src/lib/components/ui/Checkbox.test.ts`: Pengujian unit untuk komponen Checkbox (4 pengujian, 100% hijau).
+- `frontend/src/lib/components/ui/index.ts`: Ekspor publik untuk `Checkbox`.
+- `frontend/src/lib/components/layout/SearchOverlay.svelte`: Modal popover pencarian global dengan input 40px (`components.search-input`), fokus otomatis, tombol penutup dan pendengar tombol `Escape`, debounced search 250ms, state awal saran cepat, pengelompokan hasil (Produk, Solusi, Kategori), dan tautan ke halaman lengkap `/cari`.
+- `frontend/src/lib/components/layout/SearchOverlay.test.ts`: Pengujian unit untuk SearchOverlay (5 pengujian, 100% hijau).
+- `frontend/src/lib/components/layout/PrimaryNav.svelte` & `MobileDrawer.svelte`: Integrasi pemicu `SearchOverlay` dan pembaruan tautan pencarian fallback ke `/cari`.
+- `frontend/src/lib/components/layout/Navigation.test.ts`: Penyesuaian assertions tautan pencarian navigasi ke `/cari`.
+- `frontend/src/routes/tentang-kami/+page.server.ts` & `+page.svelte`: Halaman Tentang Kami berarsitektur layout editorial 60/40 desktop (<960px 1 kolom), safe rich text dari `/api/v1/pages/tentang-kami`, styling scoped link biru `#0046a4` hanya pada badan teks prosa, dan sidebar ringkas kartu kantor Bogor & Jakarta.
+- `frontend/src/routes/tentang-kami/tentang-kami.test.ts`: Pengujian loader dan rendering layout 60/40 Tentang Kami.
+- `frontend/src/routes/kontak/+page.server.ts` & `+page.svelte`: Halaman Kontak & Konsultasi dengan SvelteKit Form Action (`actions.default`), `use:enhance` progressive enhancement, validasi klien/server Bahasa Indonesia, pemetaan error 422 per field, pencegahan double submit, filter spam honeypot `website_url`, prefill parameter query `?produk=` dan `?solusi=`, kartu lokasi kantor Bogor (embed peta lazy) & Jakarta, serta hotline WhatsApp resmi.
+- `frontend/src/routes/kontak/kontak.test.ts`: Pengujian unit komprehensif form action kontak (10 pengujian, 100% hijau).
+- `frontend/src/routes/kebijakan-privasi/+page.server.ts` & `+page.svelte`: Handler proteksi HTTP 404 pada loader saat naskah hukum belum dipublikasikan oleh pihak legal perusahaan.
+- `frontend/src/routes/kebijakan-privasi/kebijakan-privasi.test.ts`: Pengujian unit penanganan 404 kebijakan privasi (3 pengujian, 100% hijau).
+- `frontend/src/routes/api/search/+server.ts`: Endpoint proxy server SvelteKit `GET /api/search?q=` untuk konsumsi client modal overlay tanpa membocorkan koneksi API backend langsung ke browser.
+- `frontend/src/routes/cari/+page.server.ts` & `+page.svelte`: Halaman hasil pencarian SSR yang dapat dibagikan (`/cari?q=...`), input pencarian besar, ringkasan jumlah hasil, grid kartu produk, grid solusi, dan empty state.
+- `frontend/src/routes/cari/cari.test.ts`: Pengujian unit loader dan rendering halaman pencarian (5 pengujian, 100% hijau).
+- `frontend/src/routes/pencarian/+page.server.ts` & `hooks.server.ts`: Pengalihan 301 permanen dari rute `/pencarian` ke rute `/cari`.
+- `frontend/src/routes/+error.svelte`: Penyempurnaan halaman error 404 & 500 final (Single Green CTA, navigasi kembali, tanpa ornamen CornerSquare).
+- `docs/06-content-migration.md`: Penambahan seksi 8 mendokumentasikan rute `/kebijakan-privasi` sebagai Release Blocker resmi hingga naskah hukum UU PDP disahkan oleh manajemen klien.
+- `docs/05-design-decisions.md`: Penambahan seksi 3.9 mendokumentasikan arsitektur form progressive enhancement, Checkbox, layout 60/40, dan Search Overlay.
+- `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 8.
+
+### Status Quality Gate:
+- [x] `/tentang-kami`: Layout 60/40 desktop (<960px 1 kolom), safe rich text dari `/api/v1/pages/tentang-kami`, link biru hanya dalam artikel prosa, sidebar ringkas kantor & kontak.
+- [x] `/kontak`: Form inquiry dengan SvelteKit form action + `use:enhance` (progressive enhancement tanpa library luar), validasi per field 422, state pengiriman jelas (`aria-live`), proteksi double submit, honeypot anti-spam, prefill `?produk=` & `?solusi=`.
+- [x] Kartu lokasi kantor (Bogor & Jakarta) dari settings: alamat, telepon (`tel:`), email (`mailto:`), tautan peta, embed peta lazy, tombol WhatsApp (`wa.me`).
+- [x] `/kebijakan-privasi`: Mengembalikan HTTP 404 selama naskah belum dipublikasikan di CMS dan dicatat sebagai Blokir Rilis di `docs/06-content-migration.md`.
+- [x] Pencarian: Modal overlay 40px dengan fokus otomatis, Esc menutup, debounce 250ms, state kosong; rute SSR `/cari?q=` yang dapat dibagikan; redirect 301 dari `/pencarian`.
+- [x] Halaman `+error.svelte` final: Sesuai `DESIGN.md` (radius 2px, flat hairline, pesan bersahabat, single green CTA).
+- [x] Tanpa penyimpanan data pribadi di sisi klien/analytics tanpa persetujuan, tanpa library form pihak ketiga, tanpa embed berat.
+- [x] Seluruh pengujian Vitest baru dan lama lulus hijau (100%).
+- [x] Seluruh pengujian Pest backend lulus hijau (100%).
+- [x] `npm run check` (svelte-check) bersih: 0 error, 0 warning.
+- [x] `npm run lint` bersih: 0 error, 0 warning.
+- [x] `npm run build` sukses tanpa error.
+

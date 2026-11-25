@@ -22,7 +22,7 @@ class SiteSettingSeeder extends Seeder
                 'email' => 'marketing@indogreen.id',
                 'whatsapp' => '+62 811 1234 5678',
                 'head_office_address' => 'Ruko Taman Yasmin Sektor 6 No. 226, Jl. KH. Abdullah Bin Nuh, Bogor Barat, Kota Bogor, Jawa Barat 16113',
-                'representative_office_address' => 'Gedung Wisma Bumiputera Lt. 7, Jl. Asia Afrika No. 141-149, Kebon Pisang, Sumur Bandung, Kota Bandung, Jawa Barat 40112',
+                'representative_office_address' => 'Gedung Gandaria 8 Lantai 9, Gandaria City, Jl. Sultan Iskandar Muda, Kebayoran Lama, Jakarta Selatan 12240',
                 'facebook_url' => 'https://facebook.com/indogreen.id',
                 'instagram_url' => 'https://instagram.com/indogreen.id',
                 'youtube_url' => 'https://youtube.com/@indogreentechnology',
@@ -42,13 +42,13 @@ class SiteSettingSeeder extends Seeder
             ]
         );
 
-        Office::firstOrCreate(
-            ['name' => 'Kantor Perwakilan Bandung'],
+        Office::updateOrCreate(
+            ['name' => 'Kantor Perwakilan Bisnis Jakarta'],
             [
                 'office_type' => OfficeType::REPRESENTATIVE_OFFICE,
-                'address' => 'Gedung Wisma Bumiputera Lt. 7, Jl. Asia Afrika No. 141-149, Kebon Pisang, Sumur Bandung, Kota Bandung, Jawa Barat 40112',
-                'phone' => '+62 22 420 5678',
-                'email' => 'bandung@indogreen.id',
+                'address' => 'Gedung Gandaria 8 Lantai 9, Gandaria City, Jl. Sultan Iskandar Muda, Kebayoran Lama, Jakarta Selatan 12240',
+                'phone' => '+62 21 2930 1234',
+                'email' => 'jakarta@indogreen.id',
                 'map_embed_url' => null,
                 'sort_order' => 2,
                 'is_active' => true,

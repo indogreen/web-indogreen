@@ -42,5 +42,16 @@ export default defineConfig(
     rules: {
       'svelte/no-navigation-without-resolve': 'off'
     }
+  },
+  {
+    files: ['**/*.test.ts', '**/*.test.js'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/unbound-method': 'off'
+    }
   }
 );

@@ -11,6 +11,7 @@
   interface Props {
     isOpen: boolean;
     onClose: () => void;
+    onOpenSearch?: () => void;
     currentPath?: string;
     navItems?: NavItem[];
   }
@@ -18,6 +19,7 @@
   let {
     isOpen = false,
     onClose,
+    onOpenSearch,
     currentPath = '/',
     navItems = [
       { name: 'Beranda', href: '/' },
@@ -148,12 +150,20 @@
 
       <!-- Search in mobile drawer -->
       <a
-        href="/pencarian"
-        onclick={onClose}
+        href="/cari"
+        onclick={(e) => {
+          if (onOpenSearch) {
+            e.preventDefault();
+            onClose();
+            onOpenSearch();
+          } else {
+            onClose();
+          }
+        }}
         class="type-body-strong focus-ring flex h-[52px] items-center gap-sm border-l-2 border-transparent px-md text-[16px] text-on-dark-mute transition-colors hover:border-hairline hover:text-primary"
       >
         <Icon name="search" size={18} class="text-primary" />
-        <span>Pencarian Produk & Solusi</span>
+        <span>Pencarian Produk &amp; Solusi</span>
       </a>
     </nav>
 

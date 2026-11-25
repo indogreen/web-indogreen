@@ -8,7 +8,8 @@ const REDIRECT_MAP: Record<string, string> = {
   '/about-us-one.html': '/tentang-kami',
   '/contact-one.html': '/kontak',
   '/product-list.html': '/produk',
-  '/services-one.html': '/solusi'
+  '/services-one.html': '/solusi',
+  '/pencarian': '/cari'
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

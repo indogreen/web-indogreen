@@ -165,3 +165,26 @@ Berdasarkan referensi visual arsitektur enterprise dan aset logo resmi perusahaa
      - Menonaktifkan `hasCornerSquare` pada `FeatureCard` di `+page.svelte` dan `/solusi/+page.svelte`.
      - Menetapkan `hasCornerSquare = false` secara bawaan pada `ProductCard` dan `FeatureCard`.
      - Menghapus ornamen `CornerSquare` di seluruh rute halaman publik: Detail Solusi (`/solusi/[slug]`), Tentang Kami (`/tentang-kami`), Kontak (`/kontak`), Detail Produk (`/produk/[category]/[slug]`), Kebijakan Privasi (`/kebijakan-privasi`), Pencarian (`/pencarian`), dan Halaman Error (`+error.svelte`) agar antarmuka tampil konsisten, minimalis, dan bersih.
+
+---
+
+### 3.9 Form Progressive Enhancement, Komponen Checkbox, Layout 60/40 & Overlay Pencarian (Fase 8)
+1. **Form Progressive Enhancement (`/kontak`):**
+   - Menggunakan SvelteKit Form Action (`actions.default`) yang dipadukan dengan `use:enhance`. Formulir dapat beroperasi secara penuh tanpa JavaScript (native HTML POST) dan beralih ke AJAX enhancement saat JavaScript aktif.
+   - Penanganan error 422 dipetakan secara presisi per field dengan pesan Bahasa Indonesia dan atribut `aria-invalid` serta `role="alert"`.
+   - Mencegah double submit dengan penonaktifan tombol submit saat pengiriman berlangsung.
+   - Honeypot anti-spam tersembunyi `website_url` disematkan secara tersembunyi untuk menolak bot secara senyap (*silent success*).
+2. **Komponen `Checkbox.svelte`:**
+   - Dimensi kotak 18 &times; 18 piksel dengan radius 2px (`rounded.sm`), border 1.5px solid `hairline-strong`.
+   - Saat aktif: Background `primary` (`#00b100`) dengan ikon centang hitam pekat (`#000000`, AA contrast).
+   - Fokus keyboard aksesibel dengan cincin fokus 2px hijau `focus-ring`.
+3. **Tata Letak 60/40 pada `/tentang-kami`:**
+   - Kolom kiri 60% memuat konten artikel prosa, kolom kanan 40% memuat sidebar ringkas lokasi kantor dan kontak resmi.
+   - Di bawah 960px, tata letak otomatis runtuh menjadi satu kolom bertumpuk.
+   - Tautan biru (`text-link-blue` `#0046a4`) dibatasi secara ketat hanya pada teks artikel prosa, menjaga estetika CAD monochrome di luar badan teks.
+4. **Pencarian Terpadu (Overlay 40px & Halaman `/cari?q=`):**
+   - Modal popover `SearchOverlay` dengan input 40px (`components.search-input`), auto-focus, penutup `Escape`, dan debounce 250ms memanggil proxy `/api/search?q=`.
+   - Halaman `/cari?q=` dirender di sisi server (SSR) untuk memfasilitasi URL yang dapat dibagikan (*shareable*).
+   - Rute lama `/pencarian` dialihkan secara permanen (HTTP 301) ke `/cari`.
+5. **Status Rilis Halaman Kebijakan Privasi (`/kebijakan-privasi`):**
+   - Rute `/kebijakan-privasi` dilindungi oleh *guard* 404 pada loader server selama dokumen hukum resmi belum disahkan oleh pihak manajemen PT. Indogreen, dan dicatat sebagai *Release Blocker* pada inventaris aset `docs/06-content-migration.md`.

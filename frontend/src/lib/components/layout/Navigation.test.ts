@@ -26,7 +26,7 @@ describe('Navigation Components', () => {
       // Search button
       const searchBtn = screen.getByTestId('nav-search-btn');
       expect(searchBtn).toBeInTheDocument();
-      expect(searchBtn).toHaveAttribute('href', '/pencarian');
+      expect(searchBtn).toHaveAttribute('href', '/cari');
 
       // Exactly ONE solid green CTA per viewport
       const contactCta = screen.getByTestId('nav-contact-cta');

@@ -4,6 +4,7 @@
   import Icon from '$lib/components/ui/Icon.svelte';
   import Logo from './Logo.svelte';
   import MobileDrawer from './MobileDrawer.svelte';
+  import SearchOverlay from './SearchOverlay.svelte';
 
   export interface NavItem {
     name: string;
@@ -26,6 +27,7 @@
   ];
 
   let isDrawerOpen = $state(false);
+  let isSearchOpen = $state(false);
   let isScrolled = $state(false);
 
   function handleScroll() {
@@ -104,7 +106,11 @@
       <div class="flex items-center gap-sm desktop:gap-md">
         <!-- Global Search Icon Button -->
         <a
-          href="/pencarian"
+          href="/cari"
+          onclick={(e) => {
+            e.preventDefault();
+            isSearchOpen = true;
+          }}
           class="focus-ring flex h-touch w-touch items-center justify-center text-on-dark transition-colors hover:text-primary"
           aria-label="Buka pencarian global"
           data-testid="nav-search-btn"
@@ -143,4 +149,20 @@
 </header>
 
 <!-- Mobile Slide-Over Drawer -->
-<MobileDrawer isOpen={isDrawerOpen} onClose={closeDrawer} {currentPath} {navItems} />
+<MobileDrawer
+  isOpen={isDrawerOpen}
+  onClose={closeDrawer}
+  onOpenSearch={() => {
+    isSearchOpen = true;
+  }}
+  {currentPath}
+  {navItems}
+/>
+
+<!-- Global Search Overlay Modal -->
+<SearchOverlay
+  isOpen={isSearchOpen}
+  onClose={() => {
+    isSearchOpen = false;
+  }}
+/>

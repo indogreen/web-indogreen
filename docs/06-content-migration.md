@@ -187,3 +187,14 @@ Contoh:
 - `TODO-CONTENT: Menunggu naskah legalitas Kebijakan Privasi dari konsultan hukum/manajemen`
 
 Dengan demikian, tim pengembang dan klien memiliki batas kebenaran data yang jelas dan transparan hingga saat peluncuran publik (*go-live*).
+
+---
+
+## 8. Status Blokir Rilis (Release Blockers)
+
+Mengacu pada instruksi Fase 8, halaman pendukung hukum yang belum disahkan oleh pihak klien dipertahankan berstatus **tidak dipublikasikan (*unpublished*)**:
+
+| No | Rute Halaman | Entitas / Konten | Alasan Pemblokiran Rilis | Penanganan Sistem | Aksi Penyelesaian (*Action Item*) |
+|---|---|---|---|---|---|
+| 1 | `/kebijakan-privasi` | Teks Kebijakan Privasi UU PDP No. 27/2022 | Naskah hukum resmi belum disahkan oleh pihak manajemen PT. Indogreen (masih berstatus draf di `docs/dummy-assets/privacy-policy-draft.md`). | `+page.server.ts` secara otomatis melempar HTTP 404 (*Not Found*) dan tidak menerbitkan halaman dummy ke publik. | Klien mengesahkan draf hukum dan mengaktifkan halaman (`is_active = true`) melalui panel admin CMS Filament (`/admin/pages`). |
+

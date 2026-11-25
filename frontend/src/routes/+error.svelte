@@ -68,6 +68,10 @@
         <div class="flex flex-wrap items-center gap-sm pt-sm">
           <Button variant="primary" size="lg" href="/">Kembali ke Beranda</Button>
 
+          {#if is404}
+            <Button variant="outline" size="lg" href="/produk">Jelajahi Produk</Button>
+          {/if}
+
           <Button variant="outline" size="lg" href="/kontak">Hubungi Dukungan Teknis</Button>
         </div>
       </div>

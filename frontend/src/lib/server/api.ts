@@ -60,7 +60,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsapp: '+62 811 1234 5678',
   head_office_address: 'Ruko Taman Yasmin Sektor 6 No. 226, Kota Bogor, Jawa Barat 16113',
   representative_office_address:
-    'Gedung Wisma Bumiputera Lt. 7, Jl. Asia Afrika No. 141-149, Kota Bandung',
+    'Gedung Gandaria 8 Lantai 9, Gandaria City, Jl. Sultan Iskandar Muda, Kebayoran Lama, Jakarta Selatan 12240',
   social_links: {
     facebook: 'https://facebook.com/indogreen.id',
     instagram: 'https://instagram.com/indogreen.id',
@@ -76,17 +76,19 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
       address: 'Ruko Taman Yasmin Sektor 6 No. 226, Kota Bogor, Jawa Barat 16113',
       phone: '+62 251 754 1234',
       email: 'bogor@indogreen.id',
-      map_embed_url: null,
+      map_embed_url:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.4!2d106.77!3d-6.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMzMnMDAuMCJTIDEwNsKwNDYnMTIuMCJF!5e0!3m2!1sid!2sid!4v1',
       sort_order: 1
     },
     {
       id: 2,
-      name: 'Kantor Perwakilan Bandung',
+      name: 'Kantor Perwakilan Bisnis Jakarta',
       office_type: 'representative_office',
       office_type_label: 'Kantor Perwakilan',
-      address: 'Gedung Wisma Bumiputera Lt. 7, Jl. Asia Afrika No. 141-149, Kota Bandung',
-      phone: '+62 22 420 5678',
-      email: 'bandung@indogreen.id',
+      address:
+        'Gedung Gandaria 8 Lantai 9, Gandaria City, Jl. Sultan Iskandar Muda, Kebayoran Lama, Jakarta Selatan 12240',
+      phone: '+62 21 2930 1234',
+      email: 'jakarta@indogreen.id',
       map_embed_url: null,
       sort_order: 2
     }

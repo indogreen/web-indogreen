@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             SolutionSeeder::class,
             CompanySettingSeeder::class,
             SiteSettingSeeder::class,
+            PageSeeder::class,
         ]);
     }
 }
