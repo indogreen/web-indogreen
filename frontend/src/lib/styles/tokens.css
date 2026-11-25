@@ -370,6 +370,23 @@
   margin-right: auto;
 }
 
+/* Container max width overrides (prevents collision with --spacing-sm/md/lg/xl in Tailwind v4) */
+@utility max-w-xs {
+  max-width: 20rem !important;
+}
+@utility max-w-sm {
+  max-width: 24rem !important;
+}
+@utility max-w-md {
+  max-width: 28rem !important;
+}
+@utility max-w-lg {
+  max-width: 32rem !important;
+}
+@utility max-w-xl {
+  max-width: 36rem !important;
+}
+
 /* Responsive Section Padding */
 .section-padding {
   padding-top: var(--section-py-mobile);

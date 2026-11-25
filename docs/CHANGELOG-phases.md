@@ -366,6 +366,8 @@ Membangun halaman inti situs website resmi PT. Indogreen Technology And Manageme
 - `frontend/static/images/`: Penambahan aset SVG placeholder terstandarisasi (`hero-placeholder.svg`, `hero-mobile-placeholder.svg` rasio 4:5, `product-pju-placeholder.svg`).
 - `frontend/src/routes/page-loaders.test.ts`: 11 pengujian unit untuk seluruh server load function (keberhasilan pemuatan data, penanganan error 404, fallback downtime API, dan filter kategori query string).
 - `frontend/src/routes/pages.test.ts`: 7 pengujian integrasi rendering komponen halaman beranda, katalog, detail produk, dan solusi.
+- `frontend/src/lib/styles/tokens.css`: Proteksi utilitas `max-w-xs` s.d. `max-w-xl` dari tabrakan token skala spasi 8px di Tailwind CSS v4.
+- `docs/05-design-decisions.md`: Seksi 3.7 mendokumentasikan resolusi tabrakan token Tailwind CSS v4 pada utilitas max-width.
 - `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 7.
 
 ### Status Quality Gate:

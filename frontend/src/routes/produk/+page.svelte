@@ -197,7 +197,7 @@
           <Icon name="package-open" size={48} />
         </div>
         <h2 class="type-heading-md font-bold text-ink">Tidak Ada Produk Ditemukan</h2>
-        <p class="type-body-md mt-xs max-w-md text-body">
+        <p class="type-body-md mx-auto mt-xs max-w-md text-body">
           {data.selectedCategory
             ? `Belum ada produk aktif yang terdaftar dalam kategori ${activeCategoryTitle}.`
             : 'Belum ada produk aktif yang tersedia saat ini.'}

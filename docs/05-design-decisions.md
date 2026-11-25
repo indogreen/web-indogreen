@@ -140,3 +140,15 @@ Berdasarkan referensi visual arsitektur enterprise dan aset logo resmi perusahaa
   Aset dipangkas (*lossless trim*) menjadi 809 × 233 px menggunakan utilitas biner gambar macOS `sips`. Pemangkasan mempertahankan 100% rasio aspek asli (~3.47:1) serta integritas warna tanpa alterasi apa pun.
 - **Permintaan Aset Resmi Vektor SVG Klien (Action Item):**
   Untuk menjamin ketajaman visual absolut pada layar resolusi tinggi (Retina/HiDPI), website membutuhkan berkas master vektor SVG resmi (`logo-indogreen.svg`). Hal ini dicatat sebagai *Action Item* untuk tim perwakilan klien PT. Indogreen Technology And Management.
+
+---
+
+### 3.7 Resolusi Tabrakan Token Spacing vs Container Max-Width di Tailwind CSS v4 (Fase 7)
+- **Gejala / Temuan:**
+  Pada hero banner beranda (`/`), teks subjudul (*subtitle*) *"Efisiensi maksimal dengan baterai LiFePO4 terintegrasi..."* terpotong atau terlipat vertikal menjadi kolom sempit 1 kata per baris.
+- **Penyebab Teknis:**
+  Pada Tailwind CSS v4, variabel tema `--spacing-*` yang didefinisikan di `@theme` (misalnya `--spacing-xl: 24px` dan `--spacing-md: 12px`) secara otomatis dipetakan ke utilitas ukuran dimensi termasuk `max-w-*`. Akibatnya, kelas utilitas `max-w-xl` mengompilasi `max-width: var(--spacing-xl)` (yaitu hanya 24px), bukan ukuran container tipikal (~36rem / 576px). Hal serupa terjadi pada `max-w-md` yang terkompilasi menjadi 12px.
+- **Solusi yang Diterapkan:**
+  1. Menambahkan `@utility max-w-xs`, `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` dengan nilai container standar (20rem, 24rem, 28rem, 32rem, 36rem) di `tokens.css` untuk mencegah tabrakan skala spacing di masa mendatang.
+  2. Memperbarui lebar batas paragraf subtitle hero di `+page.svelte` menggunakan `max-w-2xl` (`42rem` / 672px), selaras dengan lebar kontainer induk copy hero di sepertiga kiri (`desktop:max-w-2xl`) sehingga teks subtitle mengalir alami dalam 2 baris proporsional.
+  3. Menambahkan `mx-auto` pada teks empty state produk yang menggunakan `max-w-md`.

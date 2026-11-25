@@ -182,7 +182,7 @@
 
       <!-- Subtitle -->
       {#if activeSlide.subtitle}
-        <p class="type-heading-lg mb-xl max-w-xl text-on-dark-mute">
+        <p class="type-heading-lg mb-xl max-w-2xl text-on-dark-mute">
           {activeSlide.subtitle}
         </p>
       {/if}

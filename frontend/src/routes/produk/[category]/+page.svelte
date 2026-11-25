@@ -122,7 +122,7 @@
           <Icon name="package-open" size={48} />
         </div>
         <h2 class="type-heading-md font-bold text-ink">Belum Ada Produk Tersedia</h2>
-        <p class="type-body-md mt-xs max-w-md text-body">
+        <p class="type-body-md mx-auto mt-xs max-w-md text-body">
           Saat ini belum ada produk aktif yang terdaftar dalam kategori {data.category.name}.
         </p>
         <div class="mt-lg">
