@@ -5,7 +5,6 @@
   import Button from '$lib/components/ui/Button.svelte';
   import ProductCard from '$lib/components/ui/ProductCard.svelte';
   import Badge from '$lib/components/ui/Badge.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
   import Breadcrumb from '$lib/components/layout/Breadcrumb.svelte';
@@ -58,8 +57,6 @@
 <Section tone="light" class="border-none">
   <Container>
     <div class="relative border border-hairline bg-canvas p-xl tablet:p-xxl">
-      <CornerSquare position="top-left" size="lg" />
-
       <div class="flex flex-col items-start gap-md">
         <div class="flex items-center gap-xs">
           <Badge variant="default">Sistem {solution.system_type}</Badge>

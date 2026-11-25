@@ -2,7 +2,6 @@
   import Container from '$lib/components/ui/Container.svelte';
   import Section from '$lib/components/ui/Section.svelte';
   import Button from '$lib/components/ui/Button.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
   import Breadcrumb from '$lib/components/layout/Breadcrumb.svelte';
@@ -20,8 +19,6 @@
 <Section tone="light">
   <Container>
     <div class="relative mx-auto max-w-3xl border border-hairline bg-canvas p-xl tablet:p-xxl">
-      <CornerSquare position="top-left" size="lg" />
-
       <div class="flex flex-col items-start gap-md">
         <span class="type-caption-xs font-bold text-primary uppercase">
           Pencarian Katalog &amp; Solusi

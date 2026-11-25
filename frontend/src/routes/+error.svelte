@@ -3,7 +3,6 @@
   import Container from '$lib/components/ui/Container.svelte';
   import Section from '$lib/components/ui/Section.svelte';
   import Button from '$lib/components/ui/Button.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
 
@@ -29,9 +28,6 @@
 <Section tone="soft" class="flex min-h-[70vh] items-center justify-center">
   <Container>
     <div class="relative mx-auto max-w-2xl border border-hairline bg-canvas p-xl tablet:p-xxl">
-      <!-- Signature Decorative Corner Square (Top-Left) -->
-      <CornerSquare position="top-left" size="lg" />
-
       <div class="flex flex-col items-start gap-md">
         <!-- Error Status Badge -->
         <div

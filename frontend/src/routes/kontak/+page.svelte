@@ -1,7 +1,6 @@
 <script lang="ts">
   import Container from '$lib/components/ui/Container.svelte';
   import Section from '$lib/components/ui/Section.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
   import Breadcrumb from '$lib/components/layout/Breadcrumb.svelte';
@@ -36,7 +35,6 @@
     <div class="grid grid-cols-1 gap-xl tablet:grid-cols-2">
       <!-- Office Location Card 1 -->
       <div class="relative border border-hairline bg-canvas p-xl">
-        <CornerSquare position="top-left" size="sm" />
         <span class="type-caption-xs font-bold text-primary uppercase">Kantor Utama</span>
         <h2 class="type-card-title mt-xs font-bold text-ink">Kantor Utama Bogor</h2>
         <div class="type-body-sm mt-md flex flex-col gap-sm text-body">
@@ -62,7 +60,6 @@
 
       <!-- Office Location Card 2 -->
       <div class="relative border border-hairline bg-canvas p-xl">
-        <CornerSquare position="top-left" size="sm" />
         <span class="type-caption-xs font-bold text-primary uppercase">Kantor Perwakilan</span>
         <h2 class="type-card-title mt-xs font-bold text-ink">Kantor Perwakilan Bandung</h2>
         <div class="type-body-sm mt-md flex flex-col gap-sm text-body">

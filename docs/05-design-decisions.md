@@ -164,3 +164,4 @@ Berdasarkan referensi visual arsitektur enterprise dan aset logo resmi perusahaa
      - Menghapus komponen `CornerSquare` dari hero banner di `+page.svelte`.
      - Menonaktifkan `hasCornerSquare` pada `FeatureCard` di `+page.svelte` dan `/solusi/+page.svelte`.
      - Menetapkan `hasCornerSquare = false` secara bawaan pada `ProductCard` dan `FeatureCard`.
+     - Menghapus ornamen `CornerSquare` di seluruh rute halaman publik: Detail Solusi (`/solusi/[slug]`), Tentang Kami (`/tentang-kami`), Kontak (`/kontak`), Detail Produk (`/produk/[category]/[slug]`), Kebijakan Privasi (`/kebijakan-privasi`), Pencarian (`/pencarian`), dan Halaman Error (`+error.svelte`) agar antarmuka tampil konsisten, minimalis, dan bersih.

@@ -5,7 +5,6 @@
   import Button from '$lib/components/ui/Button.svelte';
   import ProductCard from '$lib/components/ui/ProductCard.svelte';
   import Badge from '$lib/components/ui/Badge.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
   import Breadcrumb from '$lib/components/layout/Breadcrumb.svelte';
@@ -121,7 +120,6 @@
         <div
           class="relative aspect-4/3 w-full overflow-hidden rounded-sm border border-hairline bg-surface-soft select-none"
         >
-          <CornerSquare position="top-left" size="sm" />
           <img
             src={currentImage.url}
             alt={currentImage.alt}
