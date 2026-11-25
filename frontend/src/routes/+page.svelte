@@ -4,7 +4,6 @@
   import Container from '$lib/components/ui/Container.svelte';
   import Section from '$lib/components/ui/Section.svelte';
   import Button from '$lib/components/ui/Button.svelte';
-  import CornerSquare from '$lib/components/ui/CornerSquare.svelte';
   import ProductCard from '$lib/components/ui/ProductCard.svelte';
   import FeatureCard from '$lib/components/ui/FeatureCard.svelte';
   import Icon from '$lib/components/ui/Icon.svelte';
@@ -167,8 +166,6 @@
     <div
       class="relative flex w-full flex-col items-start py-section desktop:max-w-2xl desktop:py-[80px]"
     >
-      <CornerSquare position="top-left" size="lg" />
-
       <!-- Eyebrow label in yellow on dark surface -->
       <span class="type-caption-md mb-xs font-bold tracking-wider text-accent-yellow uppercase">
         SOLAR ENERGY COMPANY · ENERGI RAMAH LINGKUNGAN
@@ -369,23 +366,13 @@
 
     <div class="grid grid-cols-1 gap-xl tablet:grid-cols-2 desktop:grid-cols-3">
       {#each data.homeData.solutions as solution (solution.id)}
-        <div class="flex flex-col justify-between">
-          <FeatureCard
-            title={solution.name}
-            description={solution.summary}
-            icon={getCategoryIcon(solution.slug)}
-            hasCornerSquare={true}
-          />
-          <div class="mt-xs pt-xs">
-            <a
-              href={`/solusi/${solution.slug}`}
-              class="type-button-md focus-ring inline-flex items-center gap-xs font-bold text-primary hover:underline"
-            >
-              <span>Pelajari Arsitektur</span>
-              <Icon name="arrow-right" size={16} ariaHidden={true} />
-            </a>
-          </div>
-        </div>
+        <FeatureCard
+          title={solution.name}
+          description={solution.summary}
+          icon={getCategoryIcon(solution.slug)}
+          href={`/solusi/${solution.slug}`}
+          ctaText="Pelajari Arsitektur"
+        />
       {/each}
     </div>
   </Container>

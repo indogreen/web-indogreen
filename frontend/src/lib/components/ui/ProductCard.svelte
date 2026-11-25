@@ -14,6 +14,7 @@
     class?: string;
     badge?: Snippet;
     actions?: Snippet;
+    hasCornerSquare?: boolean;
   }
 
   let {
@@ -26,19 +27,22 @@
     ctaText = 'Pelajari Lebih Lanjut',
     class: className = '',
     badge,
-    actions
+    actions,
+    hasCornerSquare = false
   }: Props = $props();
 </script>
 
 <article
   class={[
-    'relative flex flex-col justify-between rounded-sm border border-hairline bg-canvas p-xl transition-colors hover:border-primary',
+    'relative flex h-full flex-col justify-between rounded-sm border border-hairline bg-canvas p-xl transition-colors hover:border-primary',
     className
   ]
     .filter(Boolean)
     .join(' ')}
 >
-  <CornerSquare position="top-left" />
+  {#if hasCornerSquare}
+    <CornerSquare position="top-left" />
+  {/if}
 
   <div class="flex flex-col gap-md">
     {#if imageSrc}

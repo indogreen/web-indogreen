@@ -152,3 +152,15 @@ Berdasarkan referensi visual arsitektur enterprise dan aset logo resmi perusahaa
   1. Menambahkan `@utility max-w-xs`, `max-w-sm`, `max-w-md`, `max-w-lg`, `max-w-xl` dengan nilai container standar (20rem, 24rem, 28rem, 32rem, 36rem) di `tokens.css` untuk mencegah tabrakan skala spacing di masa mendatang.
   2. Memperbarui lebar batas paragraf subtitle hero di `+page.svelte` menggunakan `max-w-2xl` (`42rem` / 672px), selaras dengan lebar kontainer induk copy hero di sepertiga kiri (`desktop:max-w-2xl`) sehingga teks subtitle mengalir alami dalam 2 baris proporsional.
   3. Menambahkan `mx-auto` pada teks empty state produk yang menggunakan `max-w-md`.
+
+---
+
+### 3.8 Penyeragaman Tinggi Kartu Solusi (Equal Height) & Penghapusan Ornamen CornerSquare (Fase 7)
+- **Umpan Balik Pengguna:**
+  Pada grid solusi rekayasa EBT, kartu berderet memiliki tinggi yang berbeda-beda karena panjang deskripsi bervariasi, sehingga garis bawah kartu tampak tidak sejajar. Selain itu, ornamen kotak hijau (`CornerSquare`) di pojok kiri atas dinilai mengganggu secara visual dan diminta untuk dihilangkan dari kartu solusi serta halaman beranda.
+- **Solusi yang Diterapkan:**
+  1. **Equal Height & Tautan Internal:** `FeatureCard` diperbarui dengan `h-full flex flex-col justify-between`. Tautan aksi CTA *"Pelajari Arsitektur"* dipindahkan ke dalam kartu di bagian bawah (`justify-between`), sehingga seluruh kartu meregang penuh mengikuti tinggi kartu terpanjang di barisnya dan tautan aksi sejajar secara horizontal.
+  2. **Penghapusan Ornamen Kotak Hijau:**
+     - Menghapus komponen `CornerSquare` dari hero banner di `+page.svelte`.
+     - Menonaktifkan `hasCornerSquare` pada `FeatureCard` di `+page.svelte` dan `/solusi/+page.svelte`.
+     - Menetapkan `hasCornerSquare = false` secara bawaan pada `ProductCard` dan `FeatureCard`.

@@ -4,7 +4,6 @@
   import Section from '$lib/components/ui/Section.svelte';
   import Button from '$lib/components/ui/Button.svelte';
   import FeatureCard from '$lib/components/ui/FeatureCard.svelte';
-  import Icon from '$lib/components/ui/Icon.svelte';
   import SeoHead from '$lib/components/layout/SeoHead.svelte';
   import Breadcrumb from '$lib/components/layout/Breadcrumb.svelte';
   import SubNav from '$lib/components/layout/SubNav.svelte';
@@ -82,23 +81,13 @@
       data-testid="solutions-grid"
     >
       {#each data.solutions as solution (solution.id)}
-        <div class="flex flex-col justify-between">
-          <FeatureCard
-            title={solution.name}
-            description={solution.summary}
-            icon={getSolutionIcon(solution.slug)}
-            hasCornerSquare={true}
-          />
-          <div class="mt-xs pt-xs">
-            <a
-              href={`/solusi/${solution.slug}`}
-              class="type-button-md focus-ring inline-flex items-center gap-xs font-bold text-primary hover:underline"
-            >
-              <span>Pelajari Arsitektur</span>
-              <Icon name="arrow-right" size={16} ariaHidden={true} />
-            </a>
-          </div>
-        </div>
+        <FeatureCard
+          title={solution.name}
+          description={solution.summary}
+          icon={getSolutionIcon(solution.slug)}
+          href={`/solusi/${solution.slug}`}
+          ctaText="Pelajari Arsitektur"
+        />
       {/each}
     </div>
   </Container>
