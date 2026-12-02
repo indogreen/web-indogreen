@@ -188,7 +188,6 @@ Contoh:
 
 Dengan demikian, tim pengembang dan klien memiliki batas kebenaran data yang jelas dan transparan hingga saat peluncuran publik (*go-live*).
 
-
 ---
 
 ## 8. Status Blokir Rilis (Release Blockers)

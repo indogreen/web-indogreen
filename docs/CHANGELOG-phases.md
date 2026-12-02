@@ -229,9 +229,12 @@ Menginisialisasi aplikasi SvelteKit (Svelte 5 runes, TypeScript mode strict) di 
 - `frontend/src/routes/+layout.svelte`: Shell tata letak global yang mengimpor `tokens.css` dan font Inter.
 - `frontend/src/routes/+page.svelte`: Halaman beranda pengembangan yang mengarahkan pengembang ke rute `/styleguide`.
 - `frontend/src/routes/styleguide/+page.server.ts`: Penjaga rute dev-only yang memicu HTTP 404 saat `!dev` di lingkungan produksi.
-- `frontend/src/routes/styleguide/+page.svelte`: Halaman showcase panduan gaya interaktif komprehensif yang menampilkan seluruh palet warna, 18 tingkatan tipografi, tombol di atas kanvas terang dan gelap, input formulir, badge, tabs, kartu-kartu, dan callout statistik.
-- `frontend/src/lib/components/ui/__tests__/`: 10 berkas pengujian Vitest (`Button.test.ts`, `TextInput.test.ts`, `Textarea.test.ts`, `Select.test.ts`, `Badge.test.ts`, `PillTabs.test.ts`, `CornerSquare.test.ts`, `Cards.test.ts`, `Layout.test.ts`, `Icon.test.ts`) mencakup 37 test case.
+- `frontend/src/routes/styleguide/+page.svelte`: Halaman showcase panduan gaya interaktif komprehensif yang menampilkan logo resmi INDOGREEN, seluruh palet warna, 18 tingkatan tipografi, tombol di atas kanvas terang dan gelap, input formulir, badge, tabs, kartu-kartu, callout statistik, dan pratinjau komponen Footer.
+- `frontend/src/lib/components/ui/Footer.svelte`: Komponen bab penutup halaman enterprise dengan aksen garis bi-color, 3 kolom tautan teknis hijau, formulir buletin, ikon sosial media, dan sub-footer legal dengan logo resmi perusahaan.
+- `frontend/static/indogreen.png`: Favicon dan logo resmi perusahaan yang digunakan secara langsung tanpa pembungkus latar belakang buatan. Seluruh berkas favicon SVG dan PNG dummy telah dihapus sesuai instruksi.
+- `frontend/src/lib/components/ui/`: 11 berkas pengujian Vitest (`Button.test.ts`, `TextInput.test.ts`, `Textarea.test.ts`, `Select.test.ts`, `Badge.test.ts`, `PillTabs.test.ts`, `CornerSquare.test.ts`, `Cards.test.ts`, `Layout.test.ts`, `Icon.test.ts`, `Footer.test.ts`) mencakup 41 test case.
 - `.github/workflows/ci.yml`: Pembaruan komentar pengaktifan Fase 5 dan penambahan langkah verifikasi `Build Check` (`npm run build`) pada job `frontend-ci`.
+- `docs/05-design-decisions.md`: Penambahan seksi 3.5 mendokumentasikan arsitektur footer enterprise, lockup logo terlindungi, dan resolusi kontras mode gelap.
 - `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 5.
 
 ### Status Quality Gate:
@@ -239,20 +242,196 @@ Menginisialisasi aplikasi SvelteKit (Svelte 5 runes, TypeScript mode strict) di 
 - [x] Front matter `DESIGN.md` diterjemahkan secara presisi ke `src/lib/styles/tokens.css` (warna, 18 skala tipografi, spasi 8px, radius 2px, container 1280px).
 - [x] Self-hosted font Inter 400 & 700 aktif dengan `font-display: swap` dan fallback Arial.
 - [x] Ikonografi terstandarisasi via pustaka Lucide Icons (`@lucide/svelte`) melalui komponen `Icon.svelte`.
-- [x] 14 komponen UI atomik & molekuler dibangun dan diekspor di `src/lib/components/ui/`.
+- [x] 15 komponen UI atomik & molekuler dibangun dan diekspor di `src/lib/components/ui/` (termasuk `Footer.svelte`).
 - [x] Nol warna heksadesimal lepas atau ukuran piksel lepas di seluruh komponen UI (`src/lib/components/ui/`).
 - [x] Tidak ada drop-shadow pada kartu (hanya batas hairline 1px datar).
 - [x] Tidak ada radius di atas 2px (`rounded-sm`) pada tombol, kartu, input, maupun tabs (tidak ada pill button).
 - [x] Teks pada tombol hijau primer (`Button` variant `primary`) berwarna hitam pekat (`#000000`).
 - [x] Aksen kuning hanya diaplikasikan pada permukaan gelap dan tidak pernah sebagai warna isian CTA.
 - [x] Rute dev-only `/styleguide` selesai dan otomatis mengembalikan HTTP 404 pada build produksi.
-- [x] 37 tes unit komponen Vitest lulus hijau (100%).
+- [x] Logo resmi `indogreen.png` terintegrasi langsung tanpa wadah latar belakang dan ditetapkan sebagai favicon resmi.
+- [x] Resolusi kontras mode terang dan gelap tuntas dengan `@custom-variant dark (&:where(.dark, .dark *));`: tab inaktif dan badge default di mode terang tampil kontras (latar abu-abu muda & teks gelap) tanpa terdistorsi oleh preferensi tema gelap tingkat OS. Tab aktif pada mode gelap menggunakan `dark:bg-on-dark dark:text-on-primary` (kontras 21:1).
+- [x] Seluruh 41 tes unit komponen Vitest lulus hijau (100%).
 - [x] Pemeriksaan tipe `npm run check` (svelte-check) bersih (0 error, 0 warning).
 - [x] Pemeriksaan linter `npm run lint` (ESLint & Prettier) bersih (0 error, 0 warning).
 - [x] Build produksi SSR `npm run build` sukses tanpa galat.
 - [x] Job CI frontend di GitHub Actions diperbarui dan siap dieksekusi.
+- [x] Tombol pratinjau Mode Gelap/Terang aktif di `/styleguide`, eliminasi efek garis ganda (*zero double border*), dan penyempurnaan kartu spesimen tombol, formulir, tabs, dan badge sesuai spesifikasi CAD.
 - [x] Seluruh dokumentasi tersinkronisasi.
 
+---
+
+## [Fase 6] — Frontend: Layout, Navigasi, SEO, API Client (20 November 2026)
+
+### Deskripsi:
+Membangun kerangka tata letak global (*global shell*), sistem navigasi multi-tingkat responsif, fondasi SEO dan metadata, API client server-only, proxy endpoint formulir inquiry, hooks server dengan security headers terpusat, halaman penanganan error 404/500 berbasis CAD, serta seluruh placeholder rute navigasi publik. Memangkas margin kosong aset logo resmi `indogreen.png` secara lossless dengan rasio aspek terjaga, menulis pengujian unit Vitest komprehensif (16 berkas pengujian, 72 pengujian, 100% hijau), dan memverifikasi kesiapan build produksi SSR.
+
+### Berkas yang Dibuat / Diperbarui:
+- `frontend/src/lib/server/api.ts`: API client server-only yang menggunakan variabel lingkungan privat `API_BASE_URL` (dari `$app/env/private`). Mengimplementasikan fetch bertipe, timeout otomatis via `AbortController`, penanganan terstruktur untuk kode status HTTP (404, 422, 429, 500, 503, 504) melalui kelas `ApiClientError`, query string serializer, dan fallback default `DEFAULT_SITE_SETTINGS` untuk ketahanan terhadap downtime backend.
+- `frontend/src/lib/types/`: Definisi tipe data TypeScript lengkap untuk komunikasi data (`api.ts`, `settings.ts`, `product.ts`, `solution.ts`, `home.ts`, `page.ts`, `inquiry.ts`, `search.ts`, `seo.ts`, dan barrel export `index.ts`).
+- `frontend/src/routes/api/inquiries/+server.ts`: Endpoint proxy server SvelteKit untuk pengiriman formulir inquiry publik, melindungi API backend dari pemanggilan langsung browser, melakukan validasi dasar field wajib, menyaring field honeypot anti-spam (`website_url`), dan mencerminkan kode error serta error validasi ke klien.
+- `frontend/src/routes/+layout.server.ts`: Server load function yang memuat data pengaturan situs (`SiteSettings`) via `api.getSettings(fetch)` untuk dikonsumsi bilah utilitas dan footer.
+- `frontend/src/lib/components/layout/`:
+  - `Logo.svelte`: Komponen logo responsif yang menggunakan aset `static/indogreen.png` hasil pemangkasan margin, dengan alt text semantik dan pembungkus tautan beranda.
+  - `UtilityBar.svelte`: Bilah informasi atas berketinggian 32px (`bg-surface-dark`) yang menampilkan nomor telepon resmi, email, jam layanan operasional, dan tautan media sosial dari data settings.
+  - `PrimaryNav.svelte`: Bilah navigasi utama berketinggian 64px (`bg-surface-dark`) memuat logo INDOGREEN di kiri, menu navigasi utama (Beranda, Produk, Solusi, Tentang Kami, Kontak) dengan penanda aktif `aria-current="page"`, tombol pencarian modal, tombol hamburger mobile, dan satu tombol CTA hijau solid tunggal (*Single Green CTA Rule*) "Hubungi Kami". Memiliki pendeteksi scroll yang menerapkan bayangan sticky token `0 0 5px 0 rgba(0,0,0,0.3)`.
+  - `MobileDrawer.svelte`: Laci navigasi geser dari kanan untuk layar ponsel (< 768px), dilengkapi focus trap keyboard, penutup tombol `Escape`, atribut aksesibilitas `aria-expanded`, penguncian gulir body (*scroll lock*), dan target sentuh minimal 52px.
+  - `Breadcrumb.svelte`: Navigasi remah roti berketinggian 48px berlatar `surface-soft`, tipografi uppercase `caption-md`, dan pemisah chevron warna mute.
+  - `SubNav.svelte`: Navigasi tingkat kedua berketinggian 56px berlatar `surface-soft`, mendukung scroll horizontal pada tablet dan dropdown select natif pada perangkat mobile.
+  - `Footer.svelte`: Footer enterprise multi-kolom berlatar hitam (`surface-dark`), 4 kolom navigasi (Produk, Solusi, Perusahaan, Kontak) yang beralih menjadi akordeon keyboard-accessible pada layar mobile, formulir buletin EBT, dan sub-footer legal dengan penanggalan dinamis serta identitas resmi `PT. Indogreen Technology And Management`.
+  - `SeoHead.svelte`: Komponen manajemen metadata SEO dengan template title `%s | INDOGREEN`, meta deskripsi, canonical URL, OpenGraph (og:title, og:description, og:image, og:url, og:type), kartu Twitter (summary_large_image), instruksi crawler robots, dan slot skrip Schema.org JSON-LD dengan fallback otomatis ke metadata API.
+  - `index.ts`: Barrel export untuk seluruh komponen layout.
+- `frontend/src/hooks.server.ts`: Interceptor server-side terpadu dengan HTTP security headers dasar (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`), penanganan error terpusat (`handleError`), kerangka 301 redirect map untuk migrasi URL lama, dan header caching aset statis immutable.
+- `frontend/src/app.html`: Konfigurasi shell HTML dengan atribut `lang="id"`, meta viewport tanpa `maximum-scale` untuk aksesibilitas zoom peramban, dan favicon yang menunjuk langsung ke logo resmi `static/indogreen.png`.
+- `frontend/src/routes/+layout.svelte`: Shell tata letak global yang menggabungkan `UtilityBar`, `PrimaryNav`, slot konten, dan `Footer`.
+- `frontend/src/routes/+error.svelte`: Halaman penanganan kesalahan 404 dan 500 berbasis sistem desain CAD dengan ornamen `CornerSquare` hijau, penjelasan berbahasa Indonesia yang bersahabat, dan tombol navigasi kembali ke beranda atau katalog produk.
+- `frontend/src/routes/`: Seluruh placeholder rute publik bertanda `TODO-CONTENT`:
+  - `+page.svelte` (Beranda)
+  - `produk/+page.svelte` (Katalog Produk)
+  - `produk/[category]/+page.svelte` (Kategori Produk)
+  - `produk/[category]/[slug]/+page.svelte` (Detail Produk)
+  - `solusi/+page.svelte` (Katalog Solusi)
+  - `solusi/[slug]/+page.svelte` (Detail Solusi)
+  - `tentang-kami/+page.svelte` (Tentang Kami)
+  - `kontak/+page.svelte` (Kontak)
+  - `kebijakan-privasi/+page.svelte` (Kebijakan Privasi)
+  - `pencarian/+page.svelte` (Pencarian)
+- `frontend/static/indogreen.png`: Dipangkas secara lossless dari 861 × 371 px menjadi 809 × 233 px menggunakan utilitas biner gambar macOS `sips` (memotong 51px ruang kosong atas, 88px ruang kosong bawah, 27px ruang kosong kiri) dengan rasio aspek (~3.47:1) dan warna yang sepenuhnya dipertahankan.
+- `frontend/src/env.d.ts`: Deklarasi tipe ambient untuk `$app/env/private` dan `$env/dynamic/private`.
+- `frontend/vite.config.ts`: Konfigurasi resolve alias untuk `$lib` guna menjamin kompatibilitas modul pada runner Vitest dan SvelteKit 3.
+- `frontend/src/lib/server/api.test.ts`: 9 pengujian unit API client (GET, POST, query parameters, penanganan 404, 422, 429, 500, timeout 504, dan fallback settings default).
+- `frontend/src/lib/components/layout/Navigation.test.ts`: 7 pengujian navigasi (desktop nav, active state `aria-current="page"`, tombol search modal, single green CTA, hamburger drawer toggle, focus trap, Escape key listener, scroll lock).
+- `frontend/src/lib/components/layout/Footer.test.ts`: 6 pengujian footer (4 kolom navigasi, mobile accordion toggle via keyboard, newsletter form, settings data binding, socials, auto year).
+- `frontend/src/lib/components/layout/LayoutComponents.test.ts`: 5 pengujian komponen pendukung (Breadcrumb formatting, SubNav desktop horizontal / mobile select, SeoHead meta tags & API fallback).
+- `frontend/src/routes/api/inquiries/+server.test.ts`: 3 pengujian proxy endpoint (422 validasi input kosong, 201 sukses penerusan ke backend, 429 rate limiting backend mirroring).
+- `docs/05-design-decisions.md`: Penambahan seksi 3.6 mendokumentasikan pemangkasan margin logo PNG dan pencatatan permintaan resmi master vektor SVG ke pihak klien.
+- `docs/02-architecture.md`: Penambahan seksi 8 menjelaskan arsitektur Frontend SvelteKit SSR, server-only API client, inquiry proxy, hooks security headers, dan struktur layout navigasi global.
+- `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 6.
+
+### Status Quality Gate:
+- [x] API client server-only `src/lib/server/api.ts` aktif dengan timeout, penanganan kode 404/422/429/5xx, dan tipe data TypeScript lengkap di `src/lib/types/`.
+- [x] Browser tidak memanggil API Laravel langsung; pengiriman inquiry melewati proxy endpoint SvelteKit `/api/inquiries`.
+- [x] `+layout.server.ts` memuat data `settings` untuk UtilityBar dan Footer dengan fallback offline yang aman.
+- [x] Komponen layout lengkap: `UtilityBar`, `PrimaryNav`, `MobileDrawer`, `Breadcrumb`, `SubNav`, `Footer`.
+- [x] Navigasi desktop dan drawer mobile teruji aksesibilitas keyboard (focus trap, Esc key, aria-expanded, scroll lock).
+- [x] Komponen `Logo` menggunakan aset logo INDOGREEN yang dipangkas tanpa mengubah proporsi atau warna; permintaan SVG dicatat di `docs/05-design-decisions.md`.
+- [x] Komponen `SeoHead` menghasilkan template `%s | INDOGREEN`, canonical, og:*, twitter:*, robots, dan slot JSON-LD.
+- [x] `hooks.server.ts` menerapkan security headers, penanganan error terpusat, kerangka 301 redirect map, dan cache headers.
+- [x] `+error.svelte` merender pesan 404 dan 500 sesuai spesifikasi CAD `DESIGN.md`.
+- [x] Placeholder untuk seluruh route terbuka dan dapat dinavigasi.
+- [x] `app.html` tervalidasi: `lang="id"`, viewport tanpa `maximum-scale`, favicon logo resmi.
+- [x] Maksimal satu CTA hijau solid per viewport di seluruh halaman layout.
+- [x] Tanpa drop-shadow kecuali bayangan sticky nav saat scroll (`0 0 5px 0 rgba(0,0,0,0.3)`).
+- [x] Tanpa pustaka UI atau animasi pihak ketiga tambahan.
+- [x] `npm run check` (svelte-check) bersih: 0 error, 0 warning.
+- [x] `npm run lint` (Prettier & ESLint) bersih: 0 error, 0 warning.
+- [x] `npm test` (Vitest) 100% hijau: 16 test files passed, 72 tests passed.
+- [x] `npm run build` sukses membuat bundle SSR Node tanpa error.
+
+---
+
+## [Fase 7] — Frontend: Beranda, Produk, Solusi (21 November 2026)
+
+### Deskripsi:
+Membangun halaman inti situs website resmi PT. Indogreen Technology And Management yang meliputi Beranda (`/`), Katalog Produk (`/produk`), Kategori Produk (`/produk/[kategori]`), Detail Lembar Data Produk (`/produk/[kategori]/[slug]`), Katalog Solusi EBT (`/solusi`), dan Detail Solusi Rekayasa (`/solusi/[slug]`). Mengintegrasikan seluruh komponen atomik dan molekuler dari Fase 5 dan 6 dengan kepatuhan penuh terhadap `docs/DESIGN.md` (ritme dark/light 64px tanpa pembatas dekoratif, batas radius 2px, font Inter, satu H1 semantik, gambar eksplisit width/height dengan art direction 16:9 desktop ke 4:5 mobile via `<picture>`, eager hero, lazy rest). Menerapkan filter PillTabs server-rendered dengan state URL (`?kategori=`), paginasi produk, penanganan galeri produk interaktif, tabel spesifikasi teknis baris selang-seling, tombol unduh datasheet, CTA 'Minta Penawaran' ke `/kontak?produk=slug`, skema Schema.org JSON-LD (Product tanpa harga dan BreadcrumbList), serta pengujian unit dan load function dengan 18 berkas pengujian (90 test cases, 100% lulus hijau).
+
+### Berkas yang Dibuat / Diperbarui:
+- `frontend/src/routes/+page.server.ts`: Server load function beranda yang memuat data teragregasi dari `api.getHome(fetch)` dengan penanganan error dan fallback data terstruktur yang aman terhadap downtime backend.
+- `frontend/src/routes/+page.svelte`: Halaman beranda inti yang menyusun:
+  1. `hero-card-dark`: Copy di sepertiga kiri, headline `display-xl` dengan kata kunci kuning (`text-accent-yellow`), satu CTA primary dan outline-on-dark, ornamen `CornerSquare` 16px, background `<picture>` dengan art direction 16:9 desktop ke 4:5 mobile, dan carousel mandiri tanpa dependensi luar (kontrol keyboard panah/home/end dan tombol jeda/lanjut saat >1 slide aktif; statis bila 1 slide).
+  2. Seksi Profil Perusahaan (`Section tone="light"`): Narasi komitmen EBT perusahaan dan 3 pilar rekayasa (PJU Mandiri, PLTS Residensial, Layanan Purna Jual) dengan tombol ke `/tentang-kami`.
+  3. Grid Kategori Produk 4-up (`Section tone="soft"`): Kartu `ProductCard` untuk masing-masing kategori produk dengan tautan ke halaman kategori.
+  4. Seksi Solusi Rekayasa EBT (`Section tone="light"`): Kartu `FeatureCard` dengan ornamen sudut hijau dan tautan ke detail arsitektur solusi.
+  5. Seksi Statistik: Dilewati secara ketat (*skipped*) karena belum ada data riil dari CMS, mencegah fabrikasi angka bisnis.
+  6. `cta-strip-dark`: Ajakan bertindak dengan headline `heading-xl` dan tombol primary mengarah ke `/kontak`.
+- `frontend/src/routes/produk/+page.server.ts`: Server load function katalog produk yang membaca parameter query `kategori` dan `page`, memanggil `api.getProducts()` dan `api.getCategories()`.
+- `frontend/src/routes/produk/+page.svelte`: Halaman katalog produk dengan `PillTabs` kategori ber-state URL (`?kategori=`), grid `ProductCard` (4-up desktop, 3-up 1024px, 2-up tablet, 1-up mobile), paginasi dinamis yang mempertahankan filter kategori, dan empty state ramah pengguna.
+- `frontend/src/routes/produk/[category]/+page.server.ts`: Server load function kategori yang mengambil data kategori dan produk via `api.getCategory()`, memicu HTTP 404 jika kategori tidak ditemukan.
+- `frontend/src/routes/produk/[category]/+page.svelte`: Halaman kategori produk dengan breadcrumb 3-tingkat, navigasi `SubNav`, header kategori dengan badge jumlah produk, grid `ProductCard`, dan Schema.org BreadcrumbList.
+- `frontend/src/routes/produk/[category]/[slug]/+page.server.ts`: Server load function detail produk yang mengambil data produk via `api.getProduct()` dan produk terkait dalam kategori yang sama, memicu HTTP 404 jika slug tidak valid.
+- `frontend/src/routes/produk/[category]/[slug]/+page.svelte`: Halaman lembar data teknis produk komprehensif memuat:
+  1. Breadcrumb 4-tingkat dan metadata SEO spesifik.
+  2. Galeri produk interaktif (gambar utama rasio aspek terjaga, thumbnail navigasi keyboard).
+  3. Ringkasan produk dengan single `H1`, badge status/seri, dan deskripsi singkat.
+  4. Aksi utama: CTA 'Minta Penawaran' ke `/kontak?produk=slug` dan tombol unduh datasheet PDF (`button-outline`).
+  5. Bagian fitur dan deskripsi lengkap dari CMS.
+  6. Tabel spesifikasi teknis bergaris hairline dengan baris selang-seling `surface-soft` yang dikelompokkan berdasarkan grup parameter.
+  7. Grid produk terkait (up to 4 produk).
+  8. Schema.org JSON-LD `Product` (tanpa field harga/offers jika tidak tersedia) dan `BreadcrumbList`.
+- `frontend/src/routes/solusi/+page.server.ts`: Server load function yang memuat daftar solusi EBT via `api.getSolutions()`.
+- `frontend/src/routes/solusi/+page.svelte`: Halaman katalog solusi dengan single `H1`, `SubNav`, grid `FeatureCard` (3-up desktop, 2-up tablet, 1-up mobile) berornamen sudut hijau, tahapan metodologi EPC, dan CTA strip ke `/kontak`.
+- `frontend/src/routes/solusi/[slug]/+page.server.ts`: Server load function detail solusi yang mengambil data via `api.getSolution(slug)`, memicu HTTP 404 jika slug tidak ditemukan.
+- `frontend/src/routes/solusi/[slug]/+page.svelte`: Halaman detail rekayasa sistem memuat badge tipe sistem, single `H1`, diagram alur arsitektur, penjelasan prinsip kerja sistem, daftar manfaat dengan ikon centang hijau, daftar bill of materials (BOM), produk terkait, dan CTA konsultasi ke `/kontak?solusi=slug`.
+- `frontend/src/lib/components/ui/types.ts` & `frontend/src/lib/components/ui/Icon.svelte`: Penambahan nama ikon Lucide `play`, `pause`, `home`, `cpu`, `truck`, `package-open`.
+- `frontend/static/images/`: Penambahan aset SVG placeholder terstandarisasi (`hero-placeholder.svg`, `hero-mobile-placeholder.svg` rasio 4:5, `product-pju-placeholder.svg`).
+- `frontend/src/routes/page-loaders.test.ts`: 11 pengujian unit untuk seluruh server load function (keberhasilan pemuatan data, penanganan error 404, fallback downtime API, dan filter kategori query string).
+- `frontend/src/routes/pages.test.ts`: 7 pengujian integrasi rendering komponen halaman beranda, katalog, detail produk, dan solusi.
+- `frontend/src/lib/styles/tokens.css`: Proteksi utilitas `max-w-xs` s.d. `max-w-xl` dari tabrakan token skala spasi 8px di Tailwind CSS v4.
+- `docs/05-design-decisions.md`: Seksi 3.7 mendokumentasikan resolusi tabrakan token Tailwind CSS v4 pada utilitas max-width.
+- `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 7.
+
+### Status Quality Gate:
+- [x] Beranda (`/`): `hero-card-dark` dengan art direction `<picture>` (16:9 desktop ke 4:5 mobile), copy di sepertiga kiri, kata kunci kuning pada headline, tombol CTA primary tunggal dan outline-on-dark, carousel mandiri (kontrol keyboard dan tombol jeda); seksi profil perusahaan; grid kategori 4-up; seksi solusi; callout-stat dilewati karena data riil CMS belum tersedia; cta-strip-dark menuju `/kontak`.
+- [x] Ritme dark/light bergantian dengan jarak vertikal 64px (`section-padding`) tanpa pembatas dekoratif.
+- [x] `/produk`: `PillTabs` kategori dengan state URL (`?kategori=`) yang server-rendered dan dapat dibagikan, grid 4-up `ProductCard`, paginasi ber-state, dan empty state.
+- [x] `/produk/[kategori]` & `/produk/[kategori]/[slug]`: breadcrumb semantik; galeri dengan gambar utama dan thumbnail; ringkasan; fitur; tabel spesifikasi teknis hairline dengan baris selang-seling `surface-soft`; tombol unduh datasheet; CTA 'Minta Penawaran' ke `/kontak?produk=slug`; produk terkait; JSON-LD Product (tanpa harga) dan BreadcrumbList.
+- [x] `/solusi` & `/solusi/[slug]`: daftar solusi (`FeatureCard`), detail dengan penjelasan arsitektur, manfaat, daftar komponen, produk terkait, dan CTA.
+- [x] SEO setiap halaman menggunakan `SeoHead` dengan title unik (`%s | INDOGREEN`), deskripsi dari CMS, dan satu `H1` semantik per halaman.
+- [x] Gambar: dimensi eksplisit `width` dan `height`, `loading="lazy"` kecuali hero (`loading="eager"` dan `fetchpriority="high"`), art direction responsif.
+- [x] State loading, error, dan empty jelas; kegagalan API ditangani secara terstruktur dan tidak membuat aplikasi crash.
+- [x] Seluruh 18 berkas pengujian Vitest (90 test cases) lulus hijau (100%).
+- [x] Seluruh 69 pengujian Pest backend lulus hijau (100%, 505 assertions).
+- [x] Pemeriksaan tipe `npm run check` (svelte-check) bersih: 0 error, 0 warning.
+- [x] Pemeriksaan gaya kode dan linter `npm run lint` bersih: 0 error, 0 warning.
+- [x] Build produksi SSR `npm run build` sukses tanpa galat.
+
+---
+
+## [Fase 8] — Frontend: Tentang, Kontak, Legal, Pencarian (25 November 2026)
+
+### Deskripsi:
+Menyelesaikan halaman pendukung korporasi dan kanal konversi utama situs web PT. Indogreen Technology And Management yang meliputi Tentang Kami (`/tentang-kami`), Kontak & Konsultasi (`/kontak`), Kebijakan Privasi (`/kebijakan-privasi`), Pencarian Terpadu (Modal Overlay 40px dan rute SSR `/cari?q=`), serta Halaman Error Final (`+error.svelte`). Mengintegrasikan SvelteKit Form Action berbasis *Progressive Enhancement* (berfungsi dengan atau tanpa JavaScript), validasi formulir bahasa Indonesia, penanganan galat HTTP 422 per field, pencegahan spam honeypot `website_url`, prefill otomatis `?produk=` dan `?solusi=`, kartu kantor resmi (Bogor & Jakarta), tombol WhatsApp langsung, isolasi warna tautan biru hanya dalam teks artikel prosa, pengalihan 301 `/pencarian` ke `/cari`, dan pencatatan blokir rilis halaman kebijakan privasi.
+
+### Berkas yang Dibuat / Diperbarui:
+- `backend/database/seeders/PageSeeder.php`: Seeder idempotent untuk halaman statis CMS (`tentang-kami`) dengan naskah profil terverifikasi, visi, misi, legalitas korporasi, dan tautan konsultasi.
+- `backend/database/seeders/SiteSettingSeeder.php`: Penyelarasan kantor operasional resmi: Kantor Utama Bogor (dengan embed peta) dan Kantor Perwakilan Bisnis Jakarta (Gedung Gandaria 8 Lantai 9).
+- `backend/database/seeders/DatabaseSeeder.php`: Pendaftaran `PageSeeder::class`.
+- `frontend/src/lib/server/api.ts`: Pembaruan fallback data `DEFAULT_SITE_SETTINGS` menyelaraskan kantor Bogor dan Jakarta (Gandaria 8).
+- `frontend/src/lib/components/ui/Checkbox.svelte`: Komponen checkbox kustom aksesibel 18 × 18 px beradius 2px dengan latar belakang hijau primer saat aktif dan checkmark hitam pekat (rasio kontras AA).
+- `frontend/src/lib/components/ui/Checkbox.test.ts`: Pengujian unit untuk komponen Checkbox (4 pengujian, 100% hijau).
+- `frontend/src/lib/components/ui/index.ts`: Ekspor publik untuk `Checkbox`.
+- `frontend/src/lib/components/layout/SearchOverlay.svelte`: Modal popover pencarian global dengan input 40px (`components.search-input`), fokus otomatis, tombol penutup dan pendengar tombol `Escape`, debounced search 250ms, state awal saran cepat, pengelompokan hasil (Produk, Solusi, Kategori), dan tautan ke halaman lengkap `/cari`.
+- `frontend/src/lib/components/layout/SearchOverlay.test.ts`: Pengujian unit untuk SearchOverlay (5 pengujian, 100% hijau).
+- `frontend/src/lib/components/layout/PrimaryNav.svelte` & `MobileDrawer.svelte`: Integrasi pemicu `SearchOverlay` dan pembaruan tautan pencarian fallback ke `/cari`.
+- `frontend/src/lib/components/layout/Navigation.test.ts`: Penyesuaian assertions tautan pencarian navigasi ke `/cari`.
+- `frontend/src/routes/tentang-kami/+page.server.ts` & `+page.svelte`: Halaman Tentang Kami berarsitektur layout editorial 60/40 desktop (<960px 1 kolom), safe rich text dari `/api/v1/pages/tentang-kami`, styling scoped link biru `#0046a4` hanya pada badan teks prosa, dan sidebar ringkas kartu kantor Bogor & Jakarta.
+- `frontend/src/routes/tentang-kami/tentang-kami.test.ts`: Pengujian loader dan rendering layout 60/40 Tentang Kami.
+- `frontend/src/routes/kontak/+page.server.ts` & `+page.svelte`: Halaman Kontak & Konsultasi dengan SvelteKit Form Action (`actions.default`), `use:enhance` progressive enhancement, validasi klien/server Bahasa Indonesia, pemetaan error 422 per field, pencegahan double submit, filter spam honeypot `website_url`, prefill parameter query `?produk=` dan `?solusi=`, kartu lokasi kantor Bogor (embed peta lazy) & Jakarta, serta hotline WhatsApp resmi.
+- `frontend/src/routes/kontak/kontak.test.ts`: Pengujian unit komprehensif form action kontak (10 pengujian, 100% hijau).
+- `frontend/src/routes/kebijakan-privasi/+page.server.ts` & `+page.svelte`: Handler proteksi HTTP 404 pada loader saat naskah hukum belum dipublikasikan oleh pihak legal perusahaan.
+- `frontend/src/routes/kebijakan-privasi/kebijakan-privasi.test.ts`: Pengujian unit penanganan 404 kebijakan privasi (3 pengujian, 100% hijau).
+- `frontend/src/routes/api/search/+server.ts`: Endpoint proxy server SvelteKit `GET /api/search?q=` untuk konsumsi client modal overlay tanpa membocorkan koneksi API backend langsung ke browser.
+- `frontend/src/routes/cari/+page.server.ts` & `+page.svelte`: Halaman hasil pencarian SSR yang dapat dibagikan (`/cari?q=...`), input pencarian besar, ringkasan jumlah hasil, grid kartu produk, grid solusi, dan empty state.
+- `frontend/src/routes/cari/cari.test.ts`: Pengujian unit loader dan rendering halaman pencarian (5 pengujian, 100% hijau).
+- `frontend/src/routes/pencarian/+page.server.ts` & `hooks.server.ts`: Pengalihan 301 permanen dari rute `/pencarian` ke rute `/cari`.
+- `frontend/src/routes/+error.svelte`: Penyempurnaan halaman error 404 & 500 final (Single Green CTA, navigasi kembali, tanpa ornamen CornerSquare).
+- `docs/06-content-migration.md`: Penambahan seksi 8 mendokumentasikan rute `/kebijakan-privasi` sebagai Release Blocker resmi hingga naskah hukum UU PDP disahkan oleh manajemen klien.
+- `docs/05-design-decisions.md`: Penambahan seksi 3.9 mendokumentasikan arsitektur form progressive enhancement, Checkbox, layout 60/40, dan Search Overlay.
+- `docs/CHANGELOG-phases.md`: Pencatatan log kemajuan pekerjaan Fase 8.
+
+### Status Quality Gate:
+- [x] `/tentang-kami`: Layout 60/40 desktop (<960px 1 kolom), safe rich text dari `/api/v1/pages/tentang-kami`, link biru hanya dalam artikel prosa, sidebar ringkas kantor & kontak.
+- [x] `/kontak`: Form inquiry dengan SvelteKit form action + `use:enhance` (progressive enhancement tanpa library luar), validasi per field 422, state pengiriman jelas (`aria-live`), proteksi double submit, honeypot anti-spam, prefill `?produk=` & `?solusi=`.
+- [x] Kartu lokasi kantor (Bogor & Jakarta) dari settings: alamat, telepon (`tel:`), email (`mailto:`), tautan peta, embed peta lazy, tombol WhatsApp (`wa.me`).
+- [x] `/kebijakan-privasi`: Mengembalikan HTTP 404 selama naskah belum dipublikasikan di CMS dan dicatat sebagai Blokir Rilis di `docs/06-content-migration.md`.
+- [x] Pencarian: Modal overlay 40px dengan fokus otomatis, Esc menutup, debounce 250ms, state kosong; rute SSR `/cari?q=` yang dapat dibagikan; redirect 301 dari `/pencarian`.
+- [x] Halaman `+error.svelte` final: Sesuai `DESIGN.md` (radius 2px, flat hairline, pesan bersahabat, single green CTA).
+- [x] Tanpa penyimpanan data pribadi di sisi klien/analytics tanpa persetujuan, tanpa library form pihak ketiga, tanpa embed berat.
+- [x] Seluruh pengujian Vitest baru dan lama lulus hijau (100%).
+- [x] Seluruh pengujian Pest backend lulus hijau (100%).
+- [x] `npm run check` (svelte-check) bersih: 0 error, 0 warning.
+- [x] `npm run lint` bersih: 0 error, 0 warning.
+- [x] `npm run build` sukses tanpa error.
 
 ---
 
