@@ -193,7 +193,6 @@
         <!-- Interactive Form with Progressive Enhancement -->
         <form
           method="POST"
-          action="?/default"
           use:enhance={({ cancel }) => {
             if (!validateClientSide()) {
               cancel();
