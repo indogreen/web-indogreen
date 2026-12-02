@@ -145,7 +145,7 @@
                 <ProductCard
                   title={product.name}
                   category={product.category_name || 'PJU Tenaga Surya'}
-                  description={product.short_description}
+                  description={product.short_description || undefined}
                   imageSrc={product.featured_image?.card || product.featured_image?.original}
                   imageAlt={product.name}
                   href={`/produk/${product.category_slug || 'pju-tenaga-surya'}/${product.slug}`}
