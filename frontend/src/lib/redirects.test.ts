@@ -85,12 +85,24 @@ describe('findRedirect - 301 Redirect & 410 Gone Map (48 Legacy URLs)', () => {
   });
 
   it('redirects legacy static HTML pages and broken relative links', () => {
-    expect(findRedirect('/about-us-one.html')).toMatchObject({ status: 301, destination: '/tentang-kami' });
-    expect(findRedirect('/contact-one.html')).toMatchObject({ status: 301, destination: '/kontak' });
+    expect(findRedirect('/about-us-one.html')).toMatchObject({
+      status: 301,
+      destination: '/tentang-kami'
+    });
+    expect(findRedirect('/contact-one.html')).toMatchObject({
+      status: 301,
+      destination: '/kontak'
+    });
     expect(findRedirect('/about')).toMatchObject({ status: 301, destination: '/tentang-kami' });
     expect(findRedirect('/contact')).toMatchObject({ status: 301, destination: '/kontak' });
-    expect(findRedirect('/produk/about-us-one.html')).toMatchObject({ status: 301, destination: '/tentang-kami' });
-    expect(findRedirect('/solusi/contact-one.html')).toMatchObject({ status: 301, destination: '/kontak' });
+    expect(findRedirect('/produk/about-us-one.html')).toMatchObject({
+      status: 301,
+      destination: '/tentang-kami'
+    });
+    expect(findRedirect('/solusi/contact-one.html')).toMatchObject({
+      status: 301,
+      destination: '/kontak'
+    });
     expect(findRedirect('/pencarian')).toMatchObject({ status: 301, destination: '/cari' });
   });
 

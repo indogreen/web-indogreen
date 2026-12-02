@@ -37,7 +37,7 @@ class ContentImportAssetsCommand extends Command
     {
         $manifestPath = $this->option('file') ?: database_path('content/assets.json');
 
-        if (! is_string($manifestPath) || ! file_exists($manifestPath)) {
+        if (! file_exists($manifestPath)) {
             $this->error("Manifest aset tidak ditemukan: {$manifestPath}");
 
             return self::FAILURE;

@@ -38,15 +38,27 @@ const EXACT_REDIRECTS: Record<string, { destination: string; reason: string }> =
   },
   '/produk/2': { destination: '/produk/plts-residential', reason: 'Kategori PLTS Residensial' },
   '/produk/3': { destination: '/produk/solar-home-system', reason: 'Kategori Solar Home System' },
-  '/produk/4': { destination: '/produk/aksesoris-kelistrikan', reason: 'Kategori Aksesoris Kelistrikan' },
+  '/produk/4': {
+    destination: '/produk/aksesoris-kelistrikan',
+    reason: 'Kategori Aksesoris Kelistrikan'
+  },
 
   // Solusi EBT lama
   '/solusi/0': { destination: '/produk/plts-residential', reason: 'Anomali link beranda lama' },
   '/solusi/1': { destination: '/solusi/plts-on-grid', reason: 'Detail solusi PLTS On-Grid' },
-  '/solusi/2': { destination: '/solusi/plts-on-grid-hybrid', reason: 'Detail solusi PLTS On-Grid Hybrid' },
+  '/solusi/2': {
+    destination: '/solusi/plts-on-grid-hybrid',
+    reason: 'Detail solusi PLTS On-Grid Hybrid'
+  },
   '/solusi/3': { destination: '/solusi/plts-off-grid', reason: 'Detail solusi PLTS Off-Grid' },
-  '/solusi/4': { destination: '/solusi/plts-off-grid-hybrid', reason: 'Detail solusi PLTS Off-Grid Hybrid' },
-  '/solusi/5': { destination: '/solusi/backup-power-ups', reason: 'Detail solusi Backup Power / UPS' }
+  '/solusi/4': {
+    destination: '/solusi/plts-off-grid-hybrid',
+    reason: 'Detail solusi PLTS Off-Grid Hybrid'
+  },
+  '/solusi/5': {
+    destination: '/solusi/backup-power-ups',
+    reason: 'Detail solusi Backup Power / UPS'
+  }
 };
 
 /**
