@@ -19,17 +19,22 @@ class ProductDetailResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $firstMedia = $this->getFirstMedia('gallery');
+        $firstMedia = $this->getFirstMedia('product_gallery') ?? $this->getFirstMedia('gallery');
         $featuredImage = $firstMedia
             ? MediaUrlHelper::formatMedia($firstMedia, $this->name)
             : MediaUrlHelper::formatPath($this->featured_image, $this->name);
 
-        $datasheetMedia = $this->getFirstMedia('datasheet');
+        $datasheetMedia = $this->getFirstMedia('product_datasheet') ?? $this->getFirstMedia('datasheet');
         $datasheetUrl = $datasheetMedia
             ? $datasheetMedia->getFullUrl()
             : MediaUrlHelper::formatFileUrl($this->datasheet_pdf);
 
-        $gallery = $this->getMedia('gallery')
+        $mediaCollection = $this->getMedia('product_gallery');
+        if ($mediaCollection->isEmpty()) {
+            $mediaCollection = $this->getMedia('gallery');
+        }
+
+        $gallery = $mediaCollection
             ->map(fn ($m) => MediaUrlHelper::formatMedia($m, $this->name))
             ->values()
             ->all();

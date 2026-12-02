@@ -64,7 +64,9 @@ test('database seeder creates products with specifications', function () {
 test('database seeder sets up company profile and todo-content markers', function () {
     $companyName = CompanySetting::where('key_name', 'company_name')->first();
     $whatsapp = CompanySetting::where('key_name', 'whatsapp_number')->first();
+    $statsKwp = CompanySetting::where('key_name', 'stats_kwp_installed')->first();
 
     expect($companyName?->value_content)->toBe('PT. INDOGREEN TECHNOLOGY AND MANAGEMENT')
-        ->and($whatsapp?->value_content)->toContain('TODO-CONTENT');
+        ->and($whatsapp?->value_content)->toBe('+62 817-0092-221')
+        ->and($statsKwp?->value_content)->toContain('TODO-CONTENT');
 });

@@ -187,3 +187,28 @@ Contoh:
 - `TODO-CONTENT: Menunggu naskah legalitas Kebijakan Privasi dari konsultan hukum/manajemen`
 
 Dengan demikian, tim pengembang dan klien memiliki batas kebenaran data yang jelas dan transparan hingga saat peluncuran publik (*go-live*).
+
+
+---
+
+## 8. Status Blokir Rilis (Release Blockers)
+
+Mengacu pada Fase 8 & Fase 9, halaman dan kategori yang belum memiliki konten/produk resmi atau pengesahan manajemen dipertahankan berstatus **tidak dipublikasikan (`is_active = false`)**:
+
+| No | Rute / Entitas | Konten / Kategori | Alasan Pemblokiran Rilis | Penanganan Sistem | Aksi Penyelesaian (*Action Item*) |
+|---|---|---|---|---|---|
+| 1 | `/kebijakan-privasi` | Teks Kebijakan Privasi UU PDP No. 27/2022 | Naskah hukum resmi belum disahkan oleh manajemen PT. Indogreen (draf di `docs/dummy-assets/privacy-policy-draft.md`). | API & SSR mengembalikan HTTP 404 (*Not Found*) hingga diaktifkan. | Sahkan naskah hukum dan aktifkan (`is_active = true`) via `/admin/pages` (lihat `docs/07-content-update-guide.md`). |
+| 2 | `/tentang-kami` | Naskah Profil Korporat & Legalitas | Narasi sejarah, visi-misi final, NIB, dan sertifikasi belum disahkan manajemen. | API & SSR mengembalikan HTTP 404 hingga diaktifkan. | Lengkapi profil resmi dan aktifkan (`is_active = true`) via `/admin/pages`. |
+| 3 | `/produk/plts-residential` | Kategori PLTS Residensial | Website lama tidak memiliki katalog produk unik untuk kategori ini. | Kategori diset `is_active = false`. | Tambahkan produk riil lalu aktifkan kategori di `/admin`. |
+| 4 | `/produk/solar-home-system` | Kategori Solar Home System (SHS) | Website lama tidak memiliki katalog produk unik untuk kategori ini. | Kategori diset `is_active = false`. | Tambahkan produk paket SHS lalu aktifkan kategori di `/admin`. |
+| 5 | `/produk/aksesoris-kelistrikan` | Kategori Aksesoris Kelistrikan | Website lama tidak memiliki katalog produk unik untuk kategori ini. | Kategori diset `is_active = false`. | Tambahkan produk aksesoris lalu aktifkan kategori di `/admin`. |
+
+---
+
+## 9. Laporan Hasil Eksekusi Verifikasi Paritas URL Lama (Fase 9)
+
+Seluruh 48 aturan URL dari Seksi 5 diimplementasikan pada modul *Single Source of Truth* `frontend/src/lib/redirects.ts` dan dihubungkan ke `frontend/src/hooks.server.ts`.
+
+- **Skrip Verifikasi Otomatis:** `cd frontend && node --experimental-strip-types scripts/verify-parity.ts`
+- **Unit Test Suite:** `cd frontend && npm test` (`src/lib/redirects.test.ts`)
+- **Hasil Verifikasi:** **48 / 48 URL lulus (100% pass, 0 gagal, 0 redirect loop)** — seluruh URL legacy numerik (`/produk/1..9`, `/solusi/0..9`), URL berspasi (`%20` & spasi mentah), URL `.html` rusak (`/about-us-one.html`, `/contact-one.html`), dan direktori aset rusak (`/img/produk/`, `/img/solusi/` -> HTTP 410 Gone) terpetakan dengan aman.

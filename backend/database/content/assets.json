@@ -1,0 +1,132 @@
+[
+  {
+    "key": "logo-navbar",
+    "source_path": "img/indogreen/logo-indogreen-d.png",
+    "local_filename": "logo-indogreen-d.png",
+    "target_type": "static",
+    "target_slug": null,
+    "collection": "static_reference",
+    "alt_text": "Logo resmi PT. Indogreen Technology And Management (Navbar)",
+    "notes": "Logo raster lama (319x94 px); sementara untuk referensi hingga logo vektor SVG resmi diserahkan klien (TODO-CONTENT: LOGO-VECTOR)."
+  },
+  {
+    "key": "logo-footer",
+    "source_path": "img/indogreen/logo-indogreen-b.png?i=1",
+    "local_filename": "logo-indogreen-b.png",
+    "target_type": "static",
+    "target_slug": null,
+    "collection": "static_reference",
+    "alt_text": "Logo resmi PT. Indogreen Technology And Management (Footer)",
+    "notes": "Logo raster footer lama (319x94 px); wajib diganti SVG vektor."
+  },
+  {
+    "key": "hero-bg-legacy",
+    "source_path": "img/indogreen/bg-I-1.jpg?a=2",
+    "local_filename": "bg-I-1.jpg",
+    "target_type": "static",
+    "target_slug": null,
+    "collection": "static_reference",
+    "alt_text": "Instalasi ladang panel surya energi terbarukan Indogreen",
+    "notes": "Latar belakang hero beranda lama (1401x750 px); sementara hingga fotografi proyek 2560x1440 px diserahkan."
+  },
+  {
+    "key": "icon-innovate-legacy",
+    "source_path": "img/master/innovate-2.png",
+    "local_filename": "innovate-2.png",
+    "target_type": "static",
+    "target_slug": null,
+    "collection": "static_reference",
+    "alt_text": "Ikon inovasi teknologi energi surya Indogreen",
+    "notes": "Ikon raster beranda lama (128x128 px); digantikan Lucide icons di situs baru."
+  },
+  {
+    "key": "product-tio-helios",
+    "source_path": "img/produk/TIO-Hilios.jpg",
+    "local_filename": "TIO-Hilios.jpg",
+    "target_type": "product",
+    "target_slug": "pju-two-in-one-helios-series",
+    "collection": "product_gallery",
+    "alt_text": "Flyer spesifikasi PJU Tenaga Surya Two-In-One Helios Series",
+    "notes": "Flyer cetak A4 (2480x3508 px) dari server lama; dipakai sementara sambil menunggu foto studio 1:1."
+  },
+  {
+    "key": "product-tio-jupiter",
+    "source_path": "img/produk/TIO-Jupiter.jpg",
+    "local_filename": "TIO-Jupiter.jpg",
+    "target_type": "product",
+    "target_slug": "pju-two-in-one-jupiter-series",
+    "collection": "product_gallery",
+    "alt_text": "Flyer spesifikasi PJU Tenaga Surya Two-In-One Jupiter Series",
+    "notes": "Flyer cetak A4 (2480x3508 px) dari server lama; dipakai sementara sambil menunggu foto studio 1:1."
+  },
+  {
+    "key": "product-tio-mars",
+    "source_path": "img/produk/TIO-Mars.jpg",
+    "local_filename": "TIO-Mars.jpg",
+    "target_type": "product",
+    "target_slug": "pju-two-in-one-mars-series",
+    "collection": "product_gallery",
+    "alt_text": "Flyer spesifikasi PJU Tenaga Surya Two-In-One Mars Series",
+    "notes": "Flyer cetak A4 (2480x3508 px) dari server lama; dipakai sementara sambil menunggu foto studio 1:1."
+  },
+  {
+    "key": "product-aio-mars",
+    "source_path": "img/produk/AIO-MARS.jpg",
+    "local_filename": "AIO-MARS.jpg",
+    "target_type": "product",
+    "target_slug": "pju-all-in-one-mars-series",
+    "collection": "product_gallery",
+    "alt_text": "Flyer spesifikasi PJU Tenaga Surya All-In-One Mars Series",
+    "notes": "Flyer cetak A4 (2480x3508 px) dari server lama; dipakai sementara sambil menunggu foto studio 1:1."
+  },
+  {
+    "key": "solution-on-grid",
+    "source_path": "img/solusi/OnGrid.jpg",
+    "local_filename": "OnGrid.jpg",
+    "target_type": "solution",
+    "target_slug": "plts-on-grid",
+    "collection": "solution_image",
+    "alt_text": "Diagram skematik sistem PLTS On-Grid Indogreen",
+    "notes": "Flyer diagram A4 dari server lama; direkomendasikan diganti diagram SVG/WebP ringan (< 150 KB)."
+  },
+  {
+    "key": "solution-on-grid-hybrid",
+    "source_path": "img/solusi/OnGrid-Hybrid.jpg",
+    "local_filename": "OnGrid-Hybrid.jpg",
+    "target_type": "solution",
+    "target_slug": "plts-on-grid-hybrid",
+    "collection": "solution_image",
+    "alt_text": "Diagram skematik sistem PLTS On-Grid Hybrid Indogreen",
+    "notes": "Flyer diagram A4 dari server lama; direkomendasikan diganti diagram SVG/WebP ringan (< 150 KB)."
+  },
+  {
+    "key": "solution-off-grid",
+    "source_path": "img/solusi/OffGrid.jpg",
+    "local_filename": "OffGrid.jpg",
+    "target_type": "solution",
+    "target_slug": "plts-off-grid",
+    "collection": "solution_image",
+    "alt_text": "Diagram skematik sistem PLTS Off-Grid Mandiri Indogreen",
+    "notes": "Flyer diagram A4 dari server lama; direkomendasikan diganti diagram SVG/WebP ringan (< 150 KB)."
+  },
+  {
+    "key": "solution-off-grid-hybrid",
+    "source_path": "img/solusi/OffGrid-Hybrid.jpg",
+    "local_filename": "OffGrid-Hybrid.jpg",
+    "target_type": "solution",
+    "target_slug": "plts-off-grid-hybrid",
+    "collection": "solution_image",
+    "alt_text": "Diagram skematik sistem PLTS Off-Grid Hybrid Indogreen",
+    "notes": "Flyer diagram A4 dari server lama; direkomendasikan diganti diagram SVG/WebP ringan (< 150 KB)."
+  },
+  {
+    "key": "solution-backup-power",
+    "source_path": "img/solusi/Backup%20Power.jpg",
+    "local_filename": "Backup-Power.jpg",
+    "target_type": "solution",
+    "target_slug": "backup-power-ups",
+    "collection": "solution_image",
+    "alt_text": "Diagram skematik sistem Backup Power / UPS Indogreen",
+    "notes": "Flyer diagram A4 dari server lama (URL asli mengandung spasi); direkomendasikan diganti diagram SVG/WebP ringan (< 150 KB)."
+  }
+]

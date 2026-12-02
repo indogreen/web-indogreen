@@ -1,0 +1,100 @@
+[
+  {
+    "category_slug": "pju-tenaga-surya",
+    "name": "PJU Two-In-One Helios Series",
+    "slug": "pju-two-in-one-helios-series",
+    "model_series": "TIO-HELIOS",
+    "badge_tag": "POPULAR",
+    "short_description": "Luminer PJU solar Two-In-One seri Helios (TIO50-HEL, TIO100-HEL, TIO150-HEL) dengan baterai LiFePO4 terintegrasi dan modul surya efisiensi tinggi.",
+    "full_description": "<p><strong>PJU Two-In-One Helios Series</strong> dirancang untuk penerangan jalan arteri, jalan protokol, kawasan industri, dan area pelabuhan yang membutuhkan intensitas cahaya tinggi dan keandalan operasional sepanjang malam.</p><p>Menggunakan konsep <em>Two-In-One</em> (luminer LED + baterai LiFePO4 + controller terintegrasi dalam rumah lampu aluminium die-cast, terpisah dari panel surya monocrystalline sehingga sudut panel surya dapat diarahkan optimal ke matahari).</p><p><em>Catatan: Parameter teknis di bawah merupakan hasil transkripsi flyer A4 TIO-Hilios.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Lengkapi narasi keunggulan proyek &amp; sertifikasi TKDN jika ada.</em></p>",
+    "seo_title": "PJU Two-In-One Helios Series | PT. Indogreen",
+    "seo_description": "Spesifikasi PJU Tenaga Surya Two-In-One Helios Series (TIO50-HEL, TIO100-HEL, TIO150-HEL) dengan baterai LiFePO4 dan proteksi IP66.",
+    "featured_image": "products/pju-two-in-one-helios-series.webp",
+    "datasheet_pdf": "datasheets/pju-two-in-one-helios-series.pdf",
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 1,
+    "specs": [
+      { "spec_group": "Varian Model", "spec_key": "Kode Tipe Seri", "spec_value": "TIO50-HEL / TIO100-HEL / TIO150-HEL [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 1 },
+      { "spec_group": "Elektrikal", "spec_key": "Daya Lampu LED", "spec_value": "50 / 100 / 150 [Perlu Verifikasi Klien]", "spec_unit": "W", "sort_order": 2 },
+      { "spec_group": "Elektrikal", "spec_key": "Efikasi Cahaya LED", "spec_value": "160 - 180 [Perlu Verifikasi Klien]", "spec_unit": "lm/W", "sort_order": 3 },
+      { "spec_group": "Panel Surya", "spec_key": "Tipe & Kapasitas PV", "spec_value": "Monocrystalline Silicon (terpisah) [Perlu Verifikasi Klien]", "spec_unit": "Wp", "sort_order": 4 },
+      { "spec_group": "Baterai", "spec_key": "Tipe Baterai", "spec_value": "LiFePO4 (Lithium Iron Phosphate) [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 5 },
+      { "spec_group": "Mekanikal", "spec_key": "Rating Proteksi & Material", "spec_value": "IP66 Aluminium Die-Cast [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 6 },
+      { "spec_group": "Instalasi", "spec_key": "Rekomendasi Tinggi Tiang", "spec_value": "7 - 10 [Perlu Verifikasi Klien]", "spec_unit": "meter", "sort_order": 7 }
+    ]
+  },
+  {
+    "category_slug": "pju-tenaga-surya",
+    "name": "PJU Two-In-One Jupiter Series",
+    "slug": "pju-two-in-one-jupiter-series",
+    "model_series": "TIO-JUPITER",
+    "badge_tag": "SERI TIO",
+    "short_description": "Lampu PJU Two-In-One seri Jupiter (JS30-4102 s/d JS60-6155) untuk jalan kolektor, kawasan perumahan modern, dan jalan lingkungan.",
+    "full_description": "<p><strong>PJU Two-In-One Jupiter Series</strong> menghadirkan keseimbangan antara efisiensi biaya dan performa pencahayaan yang stabil untuk jalan kolektor, kompleks perumahan, serta fasilitas umum.</p><p>Dilengkapi sistem manajemen pengisian daya cerdas dan baterai LiFePO4 berumur panjang yang tahan terhadap suhu tropis.</p><p><em>Catatan: Parameter teknis di bawah merupakan hasil transkripsi flyer A4 TIO-Jupiter.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Lengkapi detail dimensi luminer dan kurva distribusi cahaya.</em></p>",
+    "seo_title": "PJU Two-In-One Jupiter Series | PT. Indogreen",
+    "seo_description": "Spesifikasi PJU Tenaga Surya Two-In-One Jupiter Series (JS30-4102 s/d JS60-6155) untuk jalan kolektor dan kawasan komersial.",
+    "featured_image": "products/pju-two-in-one-jupiter-series.webp",
+    "datasheet_pdf": "datasheets/pju-two-in-one-jupiter-series.pdf",
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 2,
+    "specs": [
+      { "spec_group": "Varian Model", "spec_key": "Kode Tipe Seri", "spec_value": "JS30-4102 s/d JS60-6155 [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 1 },
+      { "spec_group": "Elektrikal", "spec_key": "Daya Lampu LED", "spec_value": "30 - 60 [Perlu Verifikasi Klien]", "spec_unit": "W", "sort_order": 2 },
+      { "spec_group": "Elektrikal", "spec_key": "Temperatur Warna (CCT)", "spec_value": "5000 - 6000 [Perlu Verifikasi Klien]", "spec_unit": "K", "sort_order": 3 },
+      { "spec_group": "Panel Surya", "spec_key": "Tipe Panel Surya", "spec_value": "Monocrystalline / Polycrystalline [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 4 },
+      { "spec_group": "Baterai", "spec_key": "Tipe Baterai", "spec_value": "LiFePO4 Terintegrasi [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 5 },
+      { "spec_group": "Mekanikal", "spec_key": "Rating Proteksi", "spec_value": "IP65 / IP66 [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 6 },
+      { "spec_group": "Instalasi", "spec_key": "Rekomendasi Tinggi Tiang", "spec_value": "6 - 8 [Perlu Verifikasi Klien]", "spec_unit": "meter", "sort_order": 7 }
+    ]
+  },
+  {
+    "category_slug": "pju-tenaga-surya",
+    "name": "PJU Two-In-One Mars Series",
+    "slug": "pju-two-in-one-mars-series",
+    "model_series": "TIO-MARS",
+    "badge_tag": "SERI TIO",
+    "short_description": "Penerangan jalan bertenaga surya Two-In-One seri Mars (MSY-60, MSE-60) dengan konstruksi tangguh tahan cuaca ekstrem dan pemasangan praktis.",
+    "full_description": "<p><strong>PJU Two-In-One Mars Series</strong> dirancang untuk kemudahan instalasi dan pemeliharaan di jalan desa, area perkebunan, maupun proyek elektrifikasi daerah terpencil.</p><p>Konfigurasi modul panel surya terpisah memudahkan penyesuaian arah sinar matahari guna memaksimalkan pengisian daya harian.</p><p><em>Catatan: Parameter teknis di bawah merupakan hasil transkripsi flyer A4 TIO-Mars.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Konfirmasi varian daya tambahan selain 60W.</em></p>",
+    "seo_title": "PJU Two-In-One Mars Series | PT. Indogreen",
+    "seo_description": "Spesifikasi PJU Tenaga Surya Two-In-One Mars Series (MSY-60, MSE-60) berdaya tahan cuaca ekstrem.",
+    "featured_image": "products/pju-two-in-one-mars-series.webp",
+    "datasheet_pdf": "datasheets/pju-two-in-one-mars-series.pdf",
+    "is_featured": false,
+    "is_active": true,
+    "sort_order": 3,
+    "specs": [
+      { "spec_group": "Varian Model", "spec_key": "Kode Tipe Seri", "spec_value": "MSY-60 / MSE-60 [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 1 },
+      { "spec_group": "Elektrikal", "spec_key": "Daya Lampu LED", "spec_value": "60 [Perlu Verifikasi Klien]", "spec_unit": "W", "sort_order": 2 },
+      { "spec_group": "Panel Surya", "spec_key": "Tipe Panel Surya", "spec_value": "Monocrystalline (Eksternal Two-In-One) [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 3 },
+      { "spec_group": "Baterai", "spec_key": "Tipe Baterai", "spec_value": "LiFePO4 [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 4 },
+      { "spec_group": "Mekanikal", "spec_key": "Rating Proteksi", "spec_value": "IP65 Outdoor Weatherproof [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 5 },
+      { "spec_group": "Instalasi", "spec_key": "Rekomendasi Tinggi Tiang", "spec_value": "6 - 8 [Perlu Verifikasi Klien]", "spec_unit": "meter", "sort_order": 6 }
+    ]
+  },
+  {
+    "category_slug": "pju-tenaga-surya",
+    "name": "PJU All-In-One Mars Series",
+    "slug": "pju-all-in-one-mars-series",
+    "model_series": "AIO-MARS",
+    "badge_tag": "ALL IN ONE",
+    "short_description": "Sistem PJU All-In-One terpadu seri Mars (MS 40-AIO s/d MS 100-AIOMIC) yang memadukan panel surya, baterai LiFePO4, sensor gerak, dan LED dalam satu unit ringkas.",
+    "full_description": "<p><strong>PJU All-In-One Mars Series</strong> menyatukan panel surya monocrystalline, baterai LiFePO4, MPPT controller, sensor gerak microwave/PIR, dan lampu LED efisiensi tinggi ke dalam satu unit bodi aluminium yang ringkas dan estetis.</p><p>Instalasi dapat dilakukan sangat cepat tanpa penarikan kabel eksternal, ideal untuk taman kota, area parkir, jalan perumahan, dan kawasan komersial.</p><p><em>Catatan: Parameter teknis di bawah merupakan hasil transkripsi flyer A4 AIO-MARS.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Konfirmasi spesifikasi varian MS 40-AIO hingga MS 100-AIOMIC.</em></p>",
+    "seo_title": "PJU All-In-One Mars Series | PT. Indogreen",
+    "seo_description": "Spesifikasi PJU Tenaga Surya All-In-One Mars Series (MS 40-AIO s/d MS 100-AIOMIC) dengan desain terpadu dan sensor gerak cerdas.",
+    "featured_image": "products/pju-all-in-one-mars-series.webp",
+    "datasheet_pdf": "datasheets/pju-all-in-one-mars-series.pdf",
+    "is_featured": true,
+    "is_active": true,
+    "sort_order": 4,
+    "specs": [
+      { "spec_group": "Varian Model", "spec_key": "Kode Tipe Seri", "spec_value": "MS 40-AIO s/d MS 100-AIOMIC [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 1 },
+      { "spec_group": "Elektrikal", "spec_key": "Daya Lampu LED", "spec_value": "40 - 100 [Perlu Verifikasi Klien]", "spec_unit": "W", "sort_order": 2 },
+      { "spec_group": "Desain", "spec_key": "Integrasi Sistem", "spec_value": "All-In-One Integrated Monocrystalline & LiFePO4 [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 3 },
+      { "spec_group": "Fitur Cerdas", "spec_key": "Mode Peredupan", "spec_value": "Microwave / PIR Motion Sensor + Dimming Schedule [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 4 },
+      { "spec_group": "Mekanikal", "spec_key": "Rating Proteksi", "spec_value": "IP65 Aluminium Alloy [Perlu Verifikasi Klien]", "spec_unit": null, "sort_order": 5 },
+      { "spec_group": "Instalasi", "spec_key": "Rekomendasi Tinggi Tiang", "spec_value": "6 - 9 [Perlu Verifikasi Klien]", "spec_unit": "meter", "sort_order": 6 }
+    ]
+  }
+]

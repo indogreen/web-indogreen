@@ -1,0 +1,34 @@
+[
+  {
+    "name": "PJU Tenaga Surya",
+    "slug": "pju-tenaga-surya",
+    "description": "Lampu Penerangan Jalan Umum Tenaga Surya (PJUTS) dengan sistem Two-In-One (TIO) dan All-In-One (AIO) berdaya tahan tinggi untuk jalan arteri, kawasan industri, perumahan, dan daerah 3T.",
+    "icon_name": "sun",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "name": "PLTS Residensial",
+    "slug": "plts-residential",
+    "description": "Sistem Pembangkit Listrik Tenaga Surya (PLTS) atap untuk rumah tinggal dan bangunan komersial ringan guna menekan tagihan listrik bulanan. TODO-CONTENT: Katalog produk spesifik menunggu verifikasi manajemen.",
+    "icon_name": "home",
+    "sort_order": 2,
+    "is_active": false
+  },
+  {
+    "name": "Solar Home System",
+    "slug": "solar-home-system",
+    "description": "Paket elektrifikasi surya mandiri (SHS) modular untuk hunian pedesaan, pos jaga, dan wilayah terpencil di luar jangkauan jaringan PLN. TODO-CONTENT: Katalog produk spesifik menunggu verifikasi manajemen.",
+    "icon_name": "battery-charging",
+    "sort_order": 3,
+    "is_active": false
+  },
+  {
+    "name": "Aksesoris Kelistrikan",
+    "slug": "aksesoris-kelistrikan",
+    "description": "Komponen pendukung sistem energi surya meliputi inverter, baterai LiFePO4, solar charge controller MPPT, dan perangkat proteksi arus DC/AC. TODO-CONTENT: Katalog produk spesifik menunggu verifikasi manajemen.",
+    "icon_name": "plug",
+    "sort_order": 4,
+    "is_active": false
+  }
+]

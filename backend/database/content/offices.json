@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Office (Bogor)",
+    "office_type": "head_office",
+    "address": "Ruko Taman Yasmin Sektor VI No.226, RT.05/RW.09, Curugmekar, Kec. Bogor Bar., Kota Bogor, Jawa Barat 16113",
+    "phone": "(0251) 7541749",
+    "email": "support@indogreen.id",
+    "latitude": -6.561157663567998,
+    "longitude": 106.76567583941208,
+    "map_embed_url": "https://maps.google.com/maps?q=-6.561157663567998,106.76567583941208&z=17&output=embed",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "name": "Representative Office (Jakarta)",
+    "office_type": "representative_office",
+    "address": "Gedung Gandaria 8 Lantai 9, Gandaria City, Jl. Sultan Iskandar Muda, Kebayoran Lama, Jakarta Selatan 12240",
+    "phone": "(0251) 7541749",
+    "email": "support@indogreen.id",
+    "latitude": -6.241971670973073,
+    "longitude": 106.78309180409356,
+    "map_embed_url": "https://maps.google.com/maps?q=-6.241971670973073,106.78309180409356&z=17&output=embed",
+    "sort_order": 2,
+    "is_active": true
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "name": "PLTS On-Grid",
+    "slug": "plts-on-grid",
+    "system_type": "On-Grid",
+    "summary": "Sistem pembangkit listrik tenaga surya (1 - 5 kWp+) tersinkronisasi jaringan PLN untuk efisiensi biaya listrik operasional bangunan.",
+    "system_architecture": "<p>Aliran daya surya dari modul fotovoltaik (PV) dikonversi oleh <strong>On-Grid Inverter</strong> menjadi arus bolak-balik (AC) yang langsung menyuplai beban listrik gedung atau rumah melalui panel distribusi (<strong>Load</strong>). Kelebihan produksi energi dapat diekspor ke jaringan PLN (<strong>Grid</strong>) melalui <strong>kWh Meter Ekspor-Impor (KWH EXIM)</strong> dan sensor arus <strong>CT</strong>.</p><p><em>Catatan: Komponen mengacu pada diagram flyer OnGrid.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Ganti gambar diagram A4 dengan ilustrasi vektor SVG/WebP ringan.</em></p>",
+    "included_components": [
+      "Modul Panel Surya Tier-1 (Monocrystalline)",
+      "On-Grid Inverter (1 - 5 kWp+)",
+      "Current Transformer (CT) Sensor",
+      "kWh Meter Ekspor-Impor (KWH EXIM)",
+      "Panel Distribusi AC/DC, Surge Protection Device (SPD) & Grid Interconnect"
+    ],
+    "benefits": [
+      "Penghematan tagihan listrik PLN bulanan secara signifikan pada siang hari",
+      "Bebas biaya perawatan baterai (tanpa komponen penyimpanan baterai)",
+      "Kapasitas modular fleksibel mulai dari 1 - 5 kWp hingga skala komersial",
+      "Pemantauan performa produksi daya secara real-time"
+    ],
+    "diagram_image": "solutions/plts-on-grid.webp",
+    "seo_title": "Solusi PLTS On-Grid | PT. Indogreen",
+    "seo_description": "Sistem PLTS On-Grid 1 - 5 kWp tersinkronisasi jaringan PLN dengan Inverter, CT, dan KWH EXIM untuk efisiensi biaya listrik.",
+    "is_active": true,
+    "sort_order": 1
+  },
+  {
+    "name": "PLTS On-Grid Hybrid",
+    "slug": "plts-on-grid-hybrid",
+    "system_type": "Hybrid",
+    "summary": "Sistem tersinkronisasi jaringan PLN (3 - 5 kWp+) yang dilengkapi bank baterai cadangan guna menjamin suplai daya saat listrik padam.",
+    "system_architecture": "<p>Menggabungkan efisiensi sistem <strong>On-Grid</strong> dengan keandalan penyimpanan energi <strong>Battery</strong>. Pada kondisi normal, energi surya menyuplai <strong>Load</strong> dan mengisi baterai, sementara sensor <strong>CT</strong> dan <strong>KWH EXIM</strong> mengelola sinkronisasi dengan jaringan <strong>Grid</strong> PLN. Saat terjadi pemadaman listrik PLN, sistem otomatis memasok daya cadangan dari baterai.</p><p><em>Catatan: Komponen mengacu pada diagram flyer OnGrid-Hybrid.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Ganti gambar diagram A4 dengan ilustrasi vektor SVG/WebP ringan.</em></p>",
+    "included_components": [
+      "Modul Panel Surya Monocrystalline Efisiensi Tinggi",
+      "Hybrid Inverter Interaktif (3 - 5 kWp+)",
+      "Bank Baterai Lithium Iron Phosphate (LiFePO4)",
+      "Current Transformer (CT) & kWh Meter Ekspor-Impor (KWH EXIM)",
+      "Panel Proteksi AC/DC & Automatic Transfer Switch (ATS)"
+    ],
+    "benefits": [
+      "Jaminan pasokan listrik tetap menyala saat jaringan PLN padam",
+      "Mengoptimalkan pemanfaatan energi surya siang dan malam hari",
+      "Masa pakai baterai LiFePO4 panjang dan aman untuk iklim tropis",
+      "Peralihan daya otomatis tanpa mengganggu operasional beban penting"
+    ],
+    "diagram_image": "solutions/plts-on-grid-hybrid.webp",
+    "seo_title": "Solusi PLTS On-Grid Hybrid | PT. Indogreen",
+    "seo_description": "Sistem PLTS On-Grid Hybrid 3 - 5 kWp dengan Inverter, Battery LiFePO4, CT, dan KWH EXIM untuk efisiensi dan daya cadangan.",
+    "is_active": true,
+    "sort_order": 2
+  },
+  {
+    "name": "PLTS Off-Grid",
+    "slug": "plts-off-grid",
+    "system_type": "Off-Grid",
+    "summary": "Sistem pembangkit surya mandiri independen (1 - 5 kWp+) 100% tanpa ketergantungan pada jaringan transmisi PLN.",
+    "system_architecture": "<p>Seluruh energi listrik dihasilkan oleh modul panel surya, dikelola oleh <strong>Off-Grid Inverter</strong> dan disimpan di dalam <strong>Battery</strong> berkapasitas besar untuk langsung menyuplai <strong>Load</strong> secara mandiri 24 jam. Ideal untuk wilayah 3T, pulau terluar, pos operasional, dan lokasi tanpa jaringan PLN.</p><p><em>Catatan: Komponen mengacu pada diagram flyer OffGrid.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Ganti gambar diagram A4 dengan ilustrasi vektor SVG/WebP ringan.</em></p>",
+    "included_components": [
+      "Panel Surya PV Standar Industri",
+      "Off-Grid Pure Sine Wave Inverter & MPPT Charge Controller (1 - 5 kWp+)",
+      "Bank Baterai LiFePO4 Kapasitas Besar",
+      "Panel Distribusi Load & Proteksi Petir/Arus Lebih"
+    ],
+    "benefits": [
+      "Kemandirian energi total tanpa ketergantungan jaringan PLN",
+      "Solusi andal untuk elektrifikasi daerah 3T dan proyek terpencil",
+      "Operasi senyap bebas emisi dan tanpa biaya BBM rutin",
+      "Dirancang tangguh untuk kondisi iklim tropis Indonesia"
+    ],
+    "diagram_image": "solutions/plts-off-grid.webp",
+    "seo_title": "Solusi PLTS Off-Grid Mandiri | PT. Indogreen",
+    "seo_description": "Sistem PLTS Off-Grid 1 - 5 kWp mandiri tanpa jaringan PLN dengan Inverter, Battery LiFePO4, dan proteksi lengkap.",
+    "is_active": true,
+    "sort_order": 3
+  },
+  {
+    "name": "PLTS Off-Grid Hybrid",
+    "slug": "plts-off-grid-hybrid",
+    "system_type": "Hybrid",
+    "summary": "Sistem mandiri terisolasi (3 - 5 kWp+) yang mengombinasikan energi surya, baterai, dan sumber cadangan Genset/Grid untuk beban stabil 24/7.",
+    "system_architecture": "<p>Energi surya berfungsi sebagai sumber utama pengisian <strong>Battery</strong> dan penyuplai <strong>Load</strong> melalui <strong>Hybrid Inverter</strong>. Ketika cadangan baterai mencapai ambang batas minimum atau saat beban puncak, sistem secara cerdas mengintegrasikan sumber sekunder <strong>Genset / Grid</strong> untuk menjaga kontinuitas pasokan listrik dan menghemat konsumsi BBM.</p><p><em>Catatan: Komponen mengacu pada diagram flyer OffGrid-Hybrid.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Ganti gambar diagram A4 dengan ilustrasi vektor SVG/WebP ringan.</em></p>",
+    "included_components": [
+      "Array Panel Surya Fotovoltaik",
+      "Off-Grid Hybrid Inverter / Charger (3 - 5 kWp+)",
+      "Bank Baterai Industri LiFePO4",
+      "Antarmuka Integrasi Genset / Grid Cadangan",
+      "Panel Proteksi & Kontrol Beban (Load)"
+    ],
+    "benefits": [
+      "Menghemat konsumsi bahan bakar diesel/genset secara drastis",
+      "Menjaga ketersediaan listrik 24/7 untuk operasional industri terpencil",
+      "Memperpanjang usia pakai mesin genset dengan mengurangi jam operasional",
+      "Manajemen otomatis antara energi surya, baterai, dan genset"
+    ],
+    "diagram_image": "solutions/plts-off-grid-hybrid.webp",
+    "seo_title": "Solusi PLTS Off-Grid Hybrid | PT. Indogreen",
+    "seo_description": "Sistem PLTS Off-Grid Hybrid 3 - 5 kWp mengombinasikan surya, baterai, dan genset/grid untuk keandalan daya 24/7.",
+    "is_active": true,
+    "sort_order": 4
+  },
+  {
+    "name": "Backup Power / UPS",
+    "slug": "backup-power-ups",
+    "system_type": "UPS",
+    "summary": "Sistem catu daya darurat Inverter Charger System berbasis baterai untuk memproteksi beban kritis dari pemadaman mendadak.",
+    "system_architecture": "<p><strong>Inverter Charger System</strong> terhubung dengan <strong>Battery</strong>, sensor <strong>CT</strong>, <strong>KWH</strong>, serta jaringan <strong>Grid</strong> untuk menjaga stabilitas pasokan ke <strong>Load</strong> kritis (server, alat medis, kantor, dan perangkat telekomunikasi). Saat pasokan grid terganggu, daya baterai langsung mengambil alih secara instan.</p><p><em>Catatan: Komponen mengacu pada diagram flyer Backup Power.jpg [Perlu Verifikasi Klien]. TODO-CONTENT: Ganti gambar diagram A4 dengan ilustrasi vektor SVG/WebP ringan.</em></p>",
+    "included_components": [
+      "Inverter Charger System Industri",
+      "Bank Baterai LiFePO4 High-Rate Discharge",
+      "Current Transformer (CT) & kWh Meter",
+      "Panel Proteksi Grid-to-Load & Surge Arrester"
+    ],
+    "benefits": [
+      "Melindungi perangkat sensitif dari pemadaman mendadak dan fluktuasi voltase",
+      "Dapat dikombinasikan dengan pengisian energi surya maupun grid",
+      "Operasi hening dan bebas emisi untuk penempatan di dalam ruangan",
+      "Waktu respon peralihan cepat untuk menjaga kontinuitas operasional"
+    ],
+    "diagram_image": "solutions/backup-power-ups.webp",
+    "seo_title": "Solusi Backup Power / UPS | PT. Indogreen",
+    "seo_description": "Sistem Backup Power / UPS Inverter Charger System dengan baterai LiFePO4 untuk perlindungan beban kritis.",
+    "is_active": true,
+    "sort_order": 5
+  }
+]

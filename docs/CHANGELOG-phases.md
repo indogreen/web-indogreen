@@ -252,3 +252,20 @@ Menginisialisasi aplikasi SvelteKit (Svelte 5 runes, TypeScript mode strict) di 
 - [x] Build produksi SSR `npm run build` sukses tanpa galat.
 - [x] Job CI frontend di GitHub Actions diperbarui dan siap dieksekusi.
 - [x] Seluruh dokumentasi tersinkronisasi.
+
+
+---
+
+## [Fase 9] — Migrasi Konten, Import Aset & Pengalihan 301 (2 Desember 2026)
+
+### Deskripsi:
+Membangun lapisan data terstruktur (`backend/database/content/*.json`) berisi transkripsi spesifikasi 4 seri PJU (`[Perlu Verifikasi Klien]`), 5 solusi PLTS, data kontak resmi (`(0251) 7541749`, `+62 817-0092-221`, `support@indogreen.id`), koordinat GPS kantor Bogor & Jakarta, serta menandai *Release Blockers* (`is_active = false`). Mengimplementasikan perintah Artisan `content:import-assets`, memutakhirkan seluruh seeder agar idempoten, menerapkan 48 aturan pengalihan 301 & 410 Gone di SvelteKit (`src/lib/redirects.ts` & `src/hooks.server.ts`), serta menyusun panduan pembaruan konten untuk admin (`docs/07-content-update-guide.md`).
+
+### Berkas yang Dibuat / Diperbarui:
+- `backend/database/content/`: `assets.json`, `categories.json`, `products.json`, `solutions.json`, `offices.json`, `settings.json`, `pages.json`.
+- `backend/app/Console/Commands/ContentImportAssetsCommand.php`: Perintah CLI `content:import-assets` (`--dry-run`, `--force`, `--source=`, `--file=`) dengan idempotensi media.
+- `backend/database/seeders/`: Pemutakhiran `CategorySeeder`, `ProductSeeder`, `SolutionSeeder`, `PageSeeder`, `SiteSettingSeeder`, `CompanySettingSeeder`.
+- `backend/app/Http/Resources/`: `ProductListResource.php` dan `ProductDetailResource.php` mendukung `product_gallery` & `product_datasheet` dengan fallback.
+- `backend/tests/Feature/`: `ContentImportAssetsTest.php`, `ContentMigrationSeederTest.php`, dan pemutakhiran `DatabaseSeederTest.php`.
+- `frontend/src/lib/redirects.ts`, `frontend/src/hooks.server.ts`, `frontend/src/lib/redirects.test.ts`, `frontend/scripts/verify-parity.ts`: Mesin pengalihan 301/410 & skrip verifikasi paritas 48 URL.
+- `docs/06-content-migration.md`, `docs/07-content-update-guide.md`, `docs/CHANGELOG-phases.md`.
